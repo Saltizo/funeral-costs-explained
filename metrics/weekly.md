@@ -34,12 +34,13 @@
 - [x] "How to pay" cluster opened: 018 assistance guide shipped (SSA $255 rules, county indigent burial programs, VA, crime victim compensation, charities, payment plans, estate liability). Sources: getmemorial.com Oct 2026 + funerals.org read directly
 - [x] State cluster round 3 (drafts): 019 North Carolina (rank 28, NCBFS licensee lookup + complaint form) and 020 Michigan (rank 24, LARA Board of Examiners in Mortuary Science, complaints via MiCLEAR) written and linted
 - [x] Layout overhaul shipped: topic-grouped home page with description cards, per-article table of contents, breadcrumbs, reading time, auto "Keep reading" related block (deduped when an article has its own related section), RSS feed, noindex 404 page, dark mode, print styles, skip link + focus-visible styles, zebra tables with sticky header and sticky first column on the 50-state table. Verified with headless-browser screenshots at desktop and 390px mobile widths
+- [x] Google Search Console property verified (HTML tag method, owner's account, agent-driven authenticated session). §7 traffic metrics unblocked; data accumulation starts 2026-12-09, first readable window in 1-3 days
 
 ## Channels
 
 | Channel | Impressions | Clicks | Subs | Sales | Revenue | Notes |
 |---------|------------|--------|------|-------|---------|-------|
-| website | - | - | - | - | $0 | live 2026-12-09; Search Console not yet verified |
+| website | - | - | - | - | $0 | live 2026-12-09; Search Console verified 2026-12-09, data accumulating |
 
 ## Kill-criteria watch
 
@@ -59,8 +60,9 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    related-guides section there.
 3. SEO: JSON-LD Article + WebSite shipped; related-links section now
    automatic. Remaining: FAQPage schema on Q&A-style pages.
-4. Google Search Console: owner adds property (needs their Google account);
-   agent adds verification meta tag + redeploys.
+4. Google Search Console: DONE 2026-12-09 (property verified, HTML tag).
+   Next: read impressions/clicks from the authenticated session in the
+   weekly review; expect empty data for the first 1-3 days.
 5. Email capture: enable config.json emailCapture once ESP endpoint exists.
 6. Redeploy after content changes: `bash software/site/deploy.sh` (lint gate
    + link check built in).

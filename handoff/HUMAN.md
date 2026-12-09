@@ -11,7 +11,7 @@ agent work except where noted.
 ## Non-blocking (needed before first sale, not before first build)
 
 - [x] Site name: RESOLVED 2026-12-09: owner approved **"Funeral Costs Explained"** at deploy. Rename later = edit software/site/config.json + `bash software/site/deploy.sh`.
-- [ ] Google Search Console: owner adds property `saltizo.github.io/funeral-costs-explained` (needs owner's Google account); agent adds the verification meta tag and redeploys. Needed for §7 metrics.
+- [x] Google Search Console: RESOLVED 2026-12-09: property `https://saltizo.github.io/funeral-costs-explained/` verified via HTML tag on the owner's Google account, with the owner watching while the agent drove the authenticated Camoufox session. Verification meta tag lives in software/site/config.json; do not remove it. Traffic data starts accumulating now and can be read from that session for §7 metrics. SECURITY FOLLOW-UP: the owner pasted the account password in chat on 2026-12-09; owner should rotate it (agent does not store or repeat it).
 
 - [ ] Payment rails: Stripe / PayPal / Ko-fi account (identity verification required)
 - [ ] Business email (free tier: Zoho / Gmail)
