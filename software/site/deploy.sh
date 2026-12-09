@@ -5,6 +5,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
+# Guard: the orphan-branch flow below destroys uncommitted changes on main.
+# Refuse to run from a dirty tree (AGENTS.md §6.1: git everything).
+if ! git diff-index --quiet HEAD -- || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+  echo "Refusing to deploy: uncommitted changes on main. Commit them first." >&2
+  exit 1
+fi
+
 node software/site/build.js
 
 git checkout -q --orphan gh-pages-deploy

@@ -201,13 +201,13 @@ function shell({ title, description, keywords, body, canonical }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escAttr(title)}</title>
     <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaCanonical}
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <header class="site-header">
       <div class="inner">
-        <a class="site-name" href="/">${escAttr(CONFIG.title)}</a>
-        <nav><a href="/">Guides</a></nav>
+        <a class="site-name" href="index.html">${escAttr(CONFIG.title)}</a>
+        <nav><a href="index.html">Guides</a></nav>
       </div>
     </header>
     <main>
@@ -252,7 +252,7 @@ ${renderMarkdown(body, article.linkRewrites)
         </div>
 ${sources}
       </article>
-      <p class="back-link"><a href="/">&larr; All guides</a></p>`;
+      <p class="back-link"><a href="index.html">&larr; All guides</a></p>`;
   const canonical = CONFIG.url ? `${CONFIG.url}/${article.slug}.html` : "";
   return shell({
     title: `${meta.title} | ${CONFIG.title}`,
@@ -281,7 +281,7 @@ function homePage(articles) {
   const list = articles
     .map(
       (a) => `        <li>
-          <a href="/${a.slug}.html">${inline(a.meta.title || "Untitled")}</a>
+          <a href="${a.slug}.html">${inline(a.meta.title || "Untitled")}</a>
           <span class="when">${escAttr(a.meta.date || "")}</span>
         </li>`
     )
