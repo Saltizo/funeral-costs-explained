@@ -20,6 +20,7 @@
 - [x] Phase 1 content velocity: 3 new long-tail articles (006 what-to-say, 007 direct cremation, 008 veteran benefits) — researched via SearXNG, va.gov amounts verified directly
 - [x] Content compliance linter (software/site/check.js): enforces §2 disclaimer, §9 banned phrases/exclamation marks, front-matter, dated sources, internal links; wired as deploy gate + post-deploy link check
 - [x] Fixed 003 disclaimer (was missing "medical/financial" per §2 wording — caught by new linter)
+- [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft) — asset buildable agent-side; storefront + price approval still owner-gated (§4)
 
 ## Channels
 
@@ -33,9 +34,9 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 
 ## Next session should
 
-1. First digital product (unblocked): draft products/001-preplanning-checklist
-   — template source (from content/004) + Gumroad listing draft. Storefront
-   account still needs owner (§4), but the asset can be built now.
+1. First digital product: convert products/001 checklist.md → PDF and
+   publish once owner creates the storefront account + approves price
+   ($9 suggested; see listing.md checklist).
 2. Content cluster expansion: state-level cost angles (e.g., "how much does
    a funeral cost in Ohio/Texas/Florida 2026") using NFDA state medians.
 3. SEO: JSON-LD (Article/FAQ) schema on article pages; related-links section.
