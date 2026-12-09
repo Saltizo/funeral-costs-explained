@@ -32,6 +32,8 @@
 - [x] SEO: JSON-LD structured data live on all 15 pages (Article schema on 14 guides, WebSite on index), JSON validated at build time
 - [x] State cluster round 2: 015 Georgia, 016 Illinois, 017 Pennsylvania guides shipped (ranks 30th, 13th, 14th by cost). Regulators verified: GA State Board of Funeral Service (SOS), IL IDFPR Division of Professional Regulation, PA State Board of Funeral Directors (DOS)
 - [x] "How to pay" cluster opened: 018 assistance guide shipped (SSA $255 rules, county indigent burial programs, VA, crime victim compensation, charities, payment plans, estate liability). Sources: getmemorial.com Oct 2026 + funerals.org read directly
+- [x] State cluster round 3 (drafts): 019 North Carolina (rank 28, NCBFS licensee lookup + complaint form) and 020 Michigan (rank 24, LARA Board of Examiners in Mortuary Science, complaints via MiCLEAR) written and linted
+- [x] Layout overhaul shipped: topic-grouped home page with description cards, per-article table of contents, breadcrumbs, reading time, auto "Keep reading" related block (deduped when an article has its own related section), RSS feed, noindex 404 page, dark mode, print styles, skip link + focus-visible styles, zebra tables with sticky header and sticky first column on the 50-state table. Verified with headless-browser screenshots at desktop and 390px mobile widths
 
 ## Channels
 
@@ -49,11 +51,14 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    publish once owner creates the storefront account + approves price
    ($9 suggested; see listing.md checklist).
 2. Content cluster expansion: state guides shipped for TX, FL, OH, CA,
-   NY, GA, IL, PA (009-017) + 50-state hub. Next: NC, MI, TN, WA.
+   NY, GA, IL, PA (009-017) + 50-state hub; NC and MI drafted (019-020,
+   status draft). Next: TN, WA guides, then flip 019-020 to published.
    Payment cluster opened with 018; candidate follow-ups: "indigent
    burial by state" detail page, "funeral payment plans vs loans".
-3. SEO: JSON-LD Article + WebSite shipped. Remaining: FAQPage schema on
-   Q&A-style pages; related-links section.
+   Content gap: 002 has no internal links to other guides; add a
+   related-guides section there.
+3. SEO: JSON-LD Article + WebSite shipped; related-links section now
+   automatic. Remaining: FAQPage schema on Q&A-style pages.
 4. Google Search Console: owner adds property (needs their Google account);
    agent adds verification meta tag + redeploys.
 5. Email capture: enable config.json emailCapture once ESP endpoint exists.

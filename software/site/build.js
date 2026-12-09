@@ -95,15 +95,21 @@ function renderMarkdown(md, linkRewrites) {
           .replace(/^\||\|$/g, "")
           .split("|")
           .map((c) => c.trim());
-      let html = '<div class="table-wrap"><table>';
-      rows.forEach((r, idx) => {
-        if (/^\|[\s:|-]+\|?$/.test(r)) return; // separator row
-        const tag = idx === 0 ? "th" : "td";
-        const rowTag = idx === 0 ? "thead" : "tbody";
-        html += `<${rowTag}><tr>${cells(r)
-          .map((c) => `<${tag}>${inline(c)}</${tag}>`)
-          .join("")}</tr></${rowTag}>`;
-      });
+      const dataRows = rows.filter((r) => !/^\|[\s:|-]+\|?$/.test(r));
+      const tall = dataRows.length > 12; // tall tables get sticky header + first column
+      let html = `<div class="table-wrap${tall ? " table-tall" : ""}"><table>`;
+      if (dataRows.length) {
+        const [head, ...rest] = dataRows;
+        html += `<thead><tr>${cells(head)
+          .map((c) => `<th>${inline(c)}</th>`)
+          .join("")}</tr></thead><tbody>`;
+        for (const r of rest) {
+          html += `<tr>${cells(r)
+            .map((c) => `<td>${inline(c)}</td>`)
+            .join("")}</tr>`;
+        }
+        html += "</tbody>";
+      }
       html += "</table></div>";
       out.push(html);
       continue;
@@ -186,6 +192,178 @@ function renderMarkdown(md, linkRewrites) {
   return html;
 }
 
+// ---------- layout helpers ----------
+
+// All articles, populated by build() before rendering; used by renderRelated.
+let ALL_ARTICLES = [];
+
+// Topic groups drive the home page sections and the header nav.
+// New articles: add the slug to a group below, or it lands in "More guides".
+const TOPICS = [
+  {
+    id: "costs",
+    label: "Costs and choices",
+    short: "Costs",
+    slugs: [
+      "how-much-does-a-funeral-cost",
+      "cremation-vs-burial-cost",
+      "direct-cremation-explained",
+      "green-burial-explained",
+    ],
+  },
+  {
+    id: "states",
+    label: "Funeral costs by state",
+    short: "By state",
+    slugs: ["funeral-cost-by-state"],
+  },
+  {
+    id: "planning",
+    label: "Planning ahead",
+    short: "Planning",
+    slugs: ["funeral-preplanning-checklist"],
+  },
+  {
+    id: "paying",
+    label: "Benefits and paying",
+    short: "Paying",
+    slugs: ["veteran-funeral-benefits", "how-to-pay-for-a-funeral"],
+  },
+  {
+    id: "rights",
+    label: "Your rights",
+    short: "",
+    nav: false,
+    slugs: ["ftc-funeral-rule-prices"],
+  },
+  {
+    id: "support",
+    label: "Words and visits",
+    short: "",
+    nav: false,
+    slugs: ["what-to-say-at-a-funeral"],
+  },
+];
+
+const STATE_SLUG_RE = /-funeral-costs$/;
+
+function topicFor(slug) {
+  for (const t of TOPICS) {
+    if (t.slugs.includes(slug)) return t;
+  }
+  if (STATE_SLUG_RE.test(slug)) {
+    return TOPICS.find((t) => t.id === "states");
+  }
+  return { id: "more", label: "More guides", short: "", nav: false };
+}
+
+const MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+function formatDate(iso) {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return String(iso || "");
+  const month = MONTHS[parseInt(m[2], 10) - 1];
+  if (!month) return String(iso);
+  return `${month} ${parseInt(m[3], 10)}, ${m[1]}`;
+}
+
+function readingTime(html) {
+  const text = String(html)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z]+;/gi, " ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+// Adds stable ids to h2/h3 headings and collects them for the table of
+// contents. Runs on rendered HTML after renderMarkdown().
+function extractHeadings(html) {
+  const headings = [];
+  const seen = Object.create(null);
+  const out = html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (match, lvl, inner) => {
+    const text = inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&amp;/g, "&")
+      .trim();
+    let id = text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (!id) id = "section";
+    if (seen[id] !== undefined) {
+      seen[id] += 1;
+      id = `${id}-${seen[id]}`;
+    } else {
+      seen[id] = 0;
+    }
+    headings.push({ level: Number(lvl), text, id });
+    return `<h${lvl} id="${id}">${inner}</h${lvl}>`;
+  });
+  return { html: out, headings };
+}
+
+function renderToc(headings) {
+  if (headings.length < 2) return "";
+  let html = '<nav class="toc" aria-label="On this page"><p class="toc-title">On this page</p><ol>';
+  let inSubList = false;
+  let sawH2 = false;
+  for (const h of headings) {
+    const level = !sawH2 && h.level === 3 ? 2 : h.level; // promote stray h3
+    if (level === 2) {
+      if (inSubList) {
+        html += "</ol></li>";
+        inSubList = false;
+      }
+      sawH2 = true;
+      html += `<li><a href="#${h.id}">${esc(h.text)}</a></li>`;
+    } else {
+      if (!inSubList) {
+        html += "<ol>";
+        inSubList = true;
+      }
+      html += `<li><a href="#${h.id}">${esc(h.text)}</a></li>`;
+    }
+  }
+  if (inSubList) html += "</ol></li>";
+  html += "</ol></nav>";
+  return html;
+}
+
+// "Keep reading" card list built from internal links in the article body.
+function renderRelated(slug, bodyHtml) {
+  const found = [];
+  const re = /href="([a-z0-9-]+)\.html"/g;
+  let m;
+  while ((m = re.exec(bodyHtml)) !== null) {
+    if (m[1] !== slug && !found.includes(m[1])) found.push(m[1]);
+  }
+  const items = found
+    .map((s) => ALL_ARTICLES.find((a) => a.slug === s))
+    .filter(Boolean)
+    .slice(0, 5);
+  if (!items.length) return "";
+  const lis = items
+    .map((a) => {
+      const desc = a.meta.description
+        ? `<span class="rel-desc">${esc(a.meta.description)}</span>`
+        : "";
+      return `<li><a href="${a.slug}.html">${esc(a.meta.title || a.slug)}</a>${desc}</li>`;
+    })
+    .join("");
+  return `<section class="related" aria-label="Keep reading"><h2>Keep reading</h2><ul>${lis}</ul></section>`;
+}
+
+function headerNav() {
+  const links = TOPICS.filter((t) => t.nav !== false && t.short)
+    .map((t) => `<a href="index.html#${t.id}">${escAttr(t.short)}</a>`)
+    .join("");
+  return `${links}\n        <a href="index.html">All guides</a>`;
+}
+
 // ---------- page templates ----------
 
 function escAttr(s) {
@@ -196,10 +374,11 @@ function escAttr(s) {
     .replace(/>/g, "&gt;");
 }
 
-function shell({ title, description, keywords, body, canonical, ogType = "website", jsonLd = "" }) {
+function shell({ title, description, keywords, body, canonical, ogType = "website", jsonLd = "", noindex = false }) {
   const metaKeywords = keywords && keywords.length
     ? `\n    <meta name="keywords" content="${escAttr(keywords.join(", "))}">`
     : "";
+  const metaRobots = noindex ? `\n    <meta name="robots" content="noindex">` : "";
   const metaCanonical = canonical
     ? `\n    <link rel="canonical" href="${escAttr(canonical)}">\n    <meta property="og:url" content="${escAttr(canonical)}">`
     : "";
@@ -208,23 +387,25 @@ function shell({ title, description, keywords, body, canonical, ogType = "websit
     <meta property="og:title" content="${escAttr(title)}">
     <meta property="og:description" content="${escAttr(description)}">
     <meta property="og:type" content="${escAttr(ogType)}">`;
+  const rssLink = `\n    <link rel="alternate" type="application/rss+xml" title="${escAttr(CONFIG.title)}" href="feed.xml">`;
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escAttr(title)}</title>
-    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaCanonical}${metaOg}${jsonLd}
+    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaRobots}${metaCanonical}${metaOg}${rssLink}${jsonLd}
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="inner">
         <a class="site-name" href="index.html">${escAttr(CONFIG.title)}</a>
-        <nav><a href="index.html">Guides</a></nav>
+        <nav aria-label="Main">${headerNav()}</nav>
       </div>
     </header>
-    <main>
+    <main id="main">
 ${body}
     </main>
     <footer class="site-footer">
@@ -234,6 +415,11 @@ ${body}
         cremations, or burials.</p>
         <p>Nothing here is legal, medical, or financial advice. Consult a
         licensed professional for your situation.</p>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">All guides</a>
+          <a href="sitemap.xml">Sitemap</a>
+          <a href="feed.xml">RSS feed</a>
+        </nav>
         <p>&copy; ${new Date().getFullYear()} ${escAttr(CONFIG.title)}</p>
       </div>
     </footer>
@@ -260,20 +446,36 @@ function articlePage(article) {
       </section>`
       : "";
   const dateLine = meta.date
-    ? `<time datetime="${escAttr(meta.date)}">${escAttr(meta.date)}</time>`
+    ? `<time datetime="${escAttr(meta.date)}">${escAttr(formatDate(meta.date))}</time>`
     : "";
-  const bodyHtml = `      <article>
+  let rendered = renderMarkdown(stripLeadingH1(body), article.linkRewrites);
+  const { html: bodyHtmlRaw, headings } = extractHeadings(rendered);
+  const topic = topicFor(article.slug);
+  const minutes = readingTime(bodyHtmlRaw);
+  const toc = renderToc(headings);
+  const metaBits = [dateLine, minutes > 0 ? `<span>${minutes} min read</span>` : ""]
+    .filter(Boolean)
+    .join('<span class="dot" aria-hidden="true">&middot;</span>');
+  const breadcrumbs = `      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <p><a href="index.html">Home</a><span class="sep" aria-hidden="true">/</span>${esc(meta.title || "Untitled")}</p>
+      </nav>`;
+  const bodyHtml = `${breadcrumbs}      <article>
         <h1>${inline(meta.title || "Untitled")}</h1>
-        <p class="article-meta">${dateLine}</p>
-        <div class="article-body">
-${renderMarkdown(stripLeadingH1(body), article.linkRewrites)
+        <p class="article-meta">${metaBits}</p>
+${toc ? `        ${toc}\n` : ""}        <div class="article-body">
+${bodyHtmlRaw
     .split("\n")
     .map((l) => "          " + l)
     .join("\n")}
         </div>
-${sources}
-      </article>
-      <p class="back-link"><a href="index.html">&larr; All guides</a></p>`;
+${sources}${
+    // Skip the auto "Keep reading" block when the article already has its
+    // own related section, to avoid duplication.
+    headings.some((h) => /^related/i.test(h.text))
+      ? ""
+      : renderRelated(article.slug, bodyHtmlRaw)
+  }
+      </article>`;
   const canonical = CONFIG.url ? `${CONFIG.url}/${article.slug}.html` : "";
   const description = (meta.description && meta.description.length)
     ? meta.description
@@ -320,22 +522,42 @@ function emailCaptureHtml() {
       </section>`;
 }
 
-function homePage(articles) {
-  const list = articles
-    .map(
-      (a) => `        <li>
-          <a href="${a.slug}.html">${inline(a.meta.title || "Untitled")}</a>
-          <span class="when">${escAttr(a.meta.date || "")}</span>
-        </li>`
-    )
-    .join("\n");
+function homePage(ordered) {
+  const renderCard = (a) => {
+    const desc = a.meta.description
+      ? `<span class="card-desc">${esc(a.meta.description)}</span>`
+      : "";
+    const when = a.meta.date ? formatDate(a.meta.date) : "";
+    return `        <li class="card">
+          <a href="${a.slug}.html"><span class="card-title">${inline(a.meta.title || "Untitled")}</span>${desc}</a>
+          ${when ? `<span class="when">${esc(when)}</span>` : ""}
+        </li>`;
+  };
+  const sections = TOPICS.map((t) => {
+    const items = ordered.filter((a) => topicFor(a.slug).id === t.id);
+    if (!items.length) return "";
+    return `      <section class="topic" id="${t.id}">
+        <h2>${esc(t.label)}</h2>
+        <ul class="card-list">
+${items.map(renderCard).join("\n")}
+        </ul>
+      </section>`;
+  }).join("\n");
+  const leftovers = ordered.filter((a) => topicFor(a.slug).id === "more");
+  const moreSection = leftovers.length
+    ? `      <section class="topic" id="more">
+        <h2>More guides</h2>
+        <ul class="card-list">
+${leftovers.map(renderCard).join("\n")}
+        </ul>
+      </section>`
+    : "";
   const bodyHtml = `      <section class="hero">
-        <h1>${escAttr(CONFIG.title)}</h1>
-        <p class="tagline">${escAttr(CONFIG.tagline || "")}</p>
+        <h1>${esc(CONFIG.title)}</h1>
+        <p class="tagline">${esc(CONFIG.tagline || "")}</p>
       </section>
-      <ul class="article-list">
-${list}
-      </ul>
+${sections}
+${moreSection}
       <section class="about">
         <p>We research funeral prices and planning questions and explain
         them in plain language. We are not a funeral provider. Prices cited
@@ -364,6 +586,22 @@ ${emailCaptureHtml()}`;
 
 // ---------- build ----------
 
+function notFoundPage() {
+  const bodyHtml = `      <section class="hero">
+        <h1>Page not found</h1>
+        <p class="tagline">That page does not exist or has moved. The guide you
+        want is probably on the list below.</p>
+      </section>
+      <p><a href="index.html">Go to all guides</a></p>`;
+  return shell({
+    title: `Page not found | ${CONFIG.title}`,
+    description: "Page not found.",
+    keywords: [],
+    body: bodyHtml,
+    noindex: true,
+  });
+}
+
 function slugFromFilename(file) {
   return file.replace(/\.md$/, "").replace(/^\d+-/, "");
 }
@@ -377,18 +615,22 @@ function build() {
     .filter((f) => f.endsWith(".md"))
     .sort();
 
-  const articles = files.map((file) => {
-    const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
-    const { meta, body } = parseFrontmatter(raw);
-    const slug = slugFromFilename(file);
-    return {
-      file,
-      slug,
-      meta,
-      body,
-      linkRewrites: Object.fromEntries(files.map((f) => [f, slugFromFilename(f)])),
-    };
-  });
+  const articles = files
+    .map((file) => {
+      const raw = fs.readFileSync(path.join(CONTENT_DIR, file), "utf8");
+      const { meta, body } = parseFrontmatter(raw);
+      const slug = slugFromFilename(file);
+      return {
+        file,
+        slug,
+        meta,
+        body,
+        linkRewrites: Object.fromEntries(files.map((f) => [f, slugFromFilename(f)])),
+      };
+    })
+    // status: draft articles stay out of the built site, index, sitemap,
+    // and feed until their status flips to published.
+    .filter((a) => String(a.meta.status || "").toLowerCase() !== "draft");
 
   // publish order: by date, then filename
   const ordered = [...articles].sort((a, b) =>
@@ -396,11 +638,48 @@ function build() {
     a.file.localeCompare(b.file)
   );
 
-  for (const article of articles) {
+  ALL_ARTICLES = ordered;
+
+  for (const article of ordered) {
     fs.writeFileSync(path.join(SITE_DIR, `${article.slug}.html`), articlePage(article));
   }
   fs.writeFileSync(path.join(SITE_DIR, "index.html"), homePage(ordered));
+  fs.writeFileSync(path.join(SITE_DIR, "404.html"), notFoundPage());
   fs.copyFileSync(path.join(__dirname, "style.css"), path.join(SITE_DIR, "style.css"));
+
+  // RSS feed (RFC 822 dates, newest first).
+  const rfc = (iso) => {
+    const d = new Date(`${iso}T00:00:00Z`);
+    return Number.isNaN(d.getTime()) ? "" : d.toUTCString();
+  };
+  const feedItems = ordered
+    .slice()
+    .reverse()
+    .map((a) => {
+      const url = CONFIG.url ? `${CONFIG.url}/${a.slug}.html` : `/${a.slug}.html`;
+      const desc = a.meta.description || a.meta.title || "";
+      return `    <item>
+      <title>${escAttr(a.meta.title || a.slug)}</title>
+      <link>${escAttr(url)}</link>
+      <guid isPermaLink="true">${escAttr(url)}</guid>
+      ${a.meta.date ? `<pubDate>${rfc(a.meta.date)}</pubDate>` : ""}
+      <description>${escAttr(desc)}</description>
+    </item>`;
+    })
+    .join("\n");
+  fs.writeFileSync(
+    path.join(SITE_DIR, "feed.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>${escAttr(CONFIG.title)}</title>
+    <link>${escAttr(CONFIG.url || "")}</link>
+    <description>${escAttr(CONFIG.tagline || "")}</description>
+${feedItems}
+  </channel>
+</rss>
+`
+  );
 
   if (CONFIG.url) {
     const today = new Date().toISOString().slice(0, 10);

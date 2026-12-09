@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in Michigan? 2026 State Guide"
 keywords: [Michigan funeral cost, how much does a funeral cost in Michigan, Detroit funeral cost, Michigan cremation cost, funeral prices Michigan 2026]
 description: "What a funeral costs in Michigan in 2026: state averages for burial and cremation, the Detroit premium, how LARA regulates funeral homes, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

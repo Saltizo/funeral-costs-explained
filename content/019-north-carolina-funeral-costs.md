@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in North Carolina? 2026 State Guide"
 keywords: [North Carolina funeral cost, how much does a funeral cost in North Carolina, NC cremation cost, Charlotte funeral cost, funeral prices North Carolina 2026]
 description: "What a funeral costs in North Carolina in 2026: state averages for burial and cremation, the state board that licenses funeral homes, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
