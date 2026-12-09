@@ -17,6 +17,11 @@ node software/site/check.js
 
 node software/site/build.js
 
+# Record the index hash before the orphan-branch cleanup removes site/, so
+# the post-deploy check can verify the CDN is serving the new build
+# (status codes alone miss stale caches).
+expected_index_hash=$(sha256sum site/index.html | cut -d " " -f 1)
+
 git branch -D gh-pages-deploy 2>/dev/null || true
 git checkout -q --orphan gh-pages-deploy
 git rm -rf . --quiet
@@ -31,16 +36,19 @@ git clean -fq
 URL=$(node -e "process.stdout.write(require('./software/site/config.json').url)")
 echo "Deployed. Live at: ${URL}/"
 
-# Post-deploy verification (soft): CDN propagation can take ~1 minute.
+# Post-deploy verification (soft): CDN propagation can take a minute or two.
+# Wait until the live index byte-matches the build we just pushed, not just
+# returns 200 (a stale cache also returns 200).
 ok=0
-for attempt in 1 2 3 4 5 6; do
+for attempt in 1 2 3 4 5 6 7 8; do
   sleep 12
   status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "${URL}/index.html" || echo 000)
-  if [ "$status" = "200" ]; then ok=1; break; fi
-  echo "  waiting for Pages build (attempt ${attempt}: ${status})..."
+  live_hash=$({ curl -s --max-time 10 "${URL}/index.html" || true; } | sha256sum | cut -d " " -f 1)
+  if [ "$status" = "200" ] && [ "$live_hash" = "$expected_index_hash" ]; then ok=1; break; fi
+  echo "  waiting for Pages to serve the new build (attempt ${attempt}: status ${status})..."
 done
 if [ "$ok" != "1" ]; then
-  echo "WARN: index did not return 200 after retries. Check ${URL}/ manually." >&2
+  echo "WARN: live index did not match the pushed build after retries. Check ${URL}/ manually." >&2
   exit 0
 fi
 

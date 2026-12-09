@@ -23,6 +23,8 @@
 - [x] Full page audit + fixes: em-dash rule added to AGENTS.md §9 (owner directive 2026-12-09) and enforced in linter; all em/en-dashes scrubbed from content, products, internal docs, and site template
 - [x] Audit fix: unique meta description per page (description front-matter + build.js support; was title+tagline duplicates); Open Graph tags added (og:title/description/type/url/site_name)
 - [x] Audit fix: duplicate h1 on every article page (markdown "# Title" duplicated the template h1); build.js now strips the leading markdown H1. Verified: 1 h1 per page, all cross-links resolve, li counts match sources, sitemap (9 URLs) + robots healthy
+- [x] Live audit passed (2026-12-09): all 9 pages 200, zero dashes, unique descriptions, OG tags everywhere, hash-verified fresh build serving
+- [x] deploy.sh hardened: post-deploy check now waits for the live index to byte-match the pushed build (sha256), not just return 200. The old status-only check passed while the CDN served a stale build
 - [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft). Asset buildable agent-side; storefront + price approval still owner-gated (§4)
 
 ## Channels
