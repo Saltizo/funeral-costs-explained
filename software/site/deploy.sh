@@ -28,9 +28,20 @@ manifest=$(mktemp)
 git branch -D gh-pages-deploy 2>/dev/null || true
 git checkout -q --orphan gh-pages-deploy
 git rm -rf . --quiet
+# The orphan checkout removes the working-tree .gitignore (git rm above),
+# which would let `git add -A` stage untracked credentials (.secrets/).
+# Restore the ignore rules so they are never staged. (2026-12-09: without
+# this, .secrets/accounts.txt slipped into a public deploy commit.)
+git show main:.gitignore > .gitignore
 cp -r site/. .
 rm -rf site
 git add -A
+# Safety net: refuse to publish if any credential path got staged anyway.
+if git diff --cached --name-only | grep -qE '(^|/)\.secrets(/|$)'; then
+  echo "Refusing to deploy: .secrets is staged; ignore rules failed." >&2
+  git rm -rf . --quiet
+  exit 1
+fi
 git commit -q -m "Deploy: $(date -u +%Y-%m-%d) site build"
 git push -q origin HEAD:gh-pages --force
 git checkout -q main
