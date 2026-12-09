@@ -10,7 +10,8 @@ agent work except where noted.
 
 ## Non-blocking (needed before first sale, not before first build)
 
-- [ ] Site name approval — placeholder "Funeral Costs Explained" (software/site/config.json); rename = edit config + rebuild
+- [x] Site name — RESOLVED 2026-12-09: owner approved **"Funeral Costs Explained"** at deploy. Rename later = edit software/site/config.json + `bash software/site/deploy.sh`.
+- [ ] Google Search Console: owner adds property `saltizo.github.io/funeral-costs-explained` (needs owner's Google account); agent adds the verification meta tag and redeploys. Needed for §7 metrics.
 
 - [ ] Payment rails: Stripe / PayPal / Ko-fi account (identity verification required)
 - [ ] Business email (free tier: Zoho / Gmail)
