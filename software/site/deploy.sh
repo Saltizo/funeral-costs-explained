@@ -14,6 +14,7 @@ fi
 
 node software/site/build.js
 
+git branch -D gh-pages-deploy 2>/dev/null || true
 git checkout -q --orphan gh-pages-deploy
 git rm -rf . --quiet
 cp -r site/. .
