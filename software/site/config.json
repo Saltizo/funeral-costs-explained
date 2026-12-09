@@ -1,0 +1,9 @@
+{
+  "title": "Funeral Costs Explained",
+  "tagline": "Plain-language guides to funeral prices, planning, and your rights.",
+  "url": "https://saltizo.github.io/funeral-costs-explained",
+  "emailCapture": {
+    "enabled": false,
+    "endpoint": ""
+  }
+}
