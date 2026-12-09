@@ -95,7 +95,7 @@ function renderMarkdown(md, linkRewrites) {
           .replace(/^\||\|$/g, "")
           .split("|")
           .map((c) => c.trim());
-      let html = "<table>";
+      let html = '<div class="table-wrap"><table>';
       rows.forEach((r, idx) => {
         if (/^\|[\s:|-]+\|?$/.test(r)) return; // separator row
         const tag = idx === 0 ? "th" : "td";
@@ -104,7 +104,7 @@ function renderMarkdown(md, linkRewrites) {
           .map((c) => `<${tag}>${inline(c)}</${tag}>`)
           .join("")}</tr></${rowTag}>`;
       });
-      html += "</table>";
+      html += "</table></div>";
       out.push(html);
       continue;
     }

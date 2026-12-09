@@ -87,6 +87,16 @@ a:hover { color: var(--fg); }
 .article-body ul, .article-body ol { padding-left: 1.4rem; }
 .article-body li { margin: 0.4rem 0; }
 
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.25rem 0;
+}
+
+.article-body .table-wrap table {
+  margin: 0;
+}
+
 .article-body table {
   border-collapse: collapse;
   width: 100%;

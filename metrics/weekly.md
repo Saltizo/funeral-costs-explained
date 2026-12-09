@@ -25,6 +25,8 @@
 - [x] Audit fix: duplicate h1 on every article page (markdown "# Title" duplicated the template h1); build.js now strips the leading markdown H1. Verified: 1 h1 per page, all cross-links resolve, li counts match sources, sitemap (9 URLs) + robots healthy
 - [x] Live audit passed (2026-12-09): all 9 pages 200, zero dashes, unique descriptions, OG tags everywhere, hash-verified fresh build serving
 - [x] deploy.sh hardened: post-deploy check now waits for the live index to byte-match the pushed build (sha256), not just return 200. The old status-only check passed while the CDN served a stale build
+- [x] State-level cost cluster started: 3 new articles (009 50-state comparison hub with full Kiplinger 2026 index table, 010 Texas guide with TFSC/agency routing, 011 Florida guide with Chapter 497 disclosure law). Researched via SearXNG, tfsc.texas.gov + flsenate.gov verified directly
+- [x] Table rendering: build.js wraps tables in a scrollable .table-wrap div; CSS added for mobile overflow. 51-row state table verified rendering (header + 50 states)
 - [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft). Asset buildable agent-side; storefront + price approval still owner-gated (§4)
 
 ## Channels
@@ -42,8 +44,9 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 1. First digital product: convert products/001 checklist.md → PDF and
    publish once owner creates the storefront account + approves price
    ($9 suggested; see listing.md checklist).
-2. Content cluster expansion: state-level cost angles (e.g., "how much does
-   a funeral cost in Ohio/Texas/Florida 2026") using NFDA state medians.
+2. Content cluster expansion: state guides for Texas + Florida shipped
+   (009/010/011). Next: Ohio, California, New York (high volume + high
+   cost states), then a "how to pay for a funeral" cluster.
 3. SEO: JSON-LD (Article/FAQ) schema on article pages; related-links section.
 4. Google Search Console: owner adds property (needs their Google account);
    agent adds verification meta tag + redeploys.
