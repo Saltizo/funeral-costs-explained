@@ -5,9 +5,8 @@ agent work except where noted.
 
 ## Blocking
 
-- [ ] **Pick a lane:** lane-a (cost & planning content), lane-b (obituary/eulogy
-  help), or lane-c (services for independent funeral homes). See AGENTS.md §5.
-  Blocks: niche keyword research, first content topics, storefront naming.
+- [x] **Pick a lane** — RESOLVED 2026-12-09: **lane-a** (cost & planning content).
+  No blocking items remain. Everything below is pre-revenue only.
 
 ## Non-blocking (needed before first sale, not before first build)
 
