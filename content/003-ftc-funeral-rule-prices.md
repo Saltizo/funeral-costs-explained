@@ -72,6 +72,6 @@ list, in writing, solves most of them.
 
 ---
 
-*This is general information about a federal consumer rule, not legal
-advice. Consult a licensed professional for your situation. State laws may
-add protections beyond the federal rule.*
+*This is general information about a federal consumer rule, not legal,
+medical, or financial advice. Consult a licensed professional for your
+situation. State laws may add protections beyond the federal rule.*

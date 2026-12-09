@@ -17,6 +17,9 @@
 - [x] Free stack: **hosting done** (GitHub Pages, live 2026-12-09, all pages 200) — ESP/storefront accounts still need owner (§4)
 - [x] First 5 content assets shipped (Phase 0 step 3) — content/001–005, researched + sourced per §6.4, **published on site**
 - [x] Static site generator built (software/site/, zero deps) + deploy.sh SOP; gitignore anchoring bug fixed (63c57e7)
+- [x] Phase 1 content velocity: 3 new long-tail articles (006 what-to-say, 007 direct cremation, 008 veteran benefits) — researched via SearXNG, va.gov amounts verified directly
+- [x] Content compliance linter (software/site/check.js): enforces §2 disclaimer, §9 banned phrases/exclamation marks, front-matter, dated sources, internal links; wired as deploy gate + post-deploy link check
+- [x] Fixed 003 disclaimer (was missing "medical/financial" per §2 wording — caught by new linter)
 
 ## Channels
 
@@ -30,12 +33,14 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 
 ## Next session should
 
-1. Google Search Console + Bing Webmaster: owner adds the property (needs
-   their Google account), agent adds the verification meta tag + rebuilds.
-2. Phase 1 content: 3–5 long-tail pieces this week (state-level cost angles,
-   "what to say at a funeral", obituary-writing help cross-links).
-3. First digital product: turn content/004 (pre-planning checklist) into a
-   Gumroad-ready PDF once owner creates the storefront account (§4).
-4. Email capture: enable software/site/config.json emailCapture once ESP
-   endpoint exists.
-5. Redeploy after content changes: `bash software/site/deploy.sh`.
+1. First digital product (unblocked): draft products/001-preplanning-checklist
+   — template source (from content/004) + Gumroad listing draft. Storefront
+   account still needs owner (§4), but the asset can be built now.
+2. Content cluster expansion: state-level cost angles (e.g., "how much does
+   a funeral cost in Ohio/Texas/Florida 2026") using NFDA state medians.
+3. SEO: JSON-LD (Article/FAQ) schema on article pages; related-links section.
+4. Google Search Console: owner adds property (needs their Google account);
+   agent adds verification meta tag + redeploys.
+5. Email capture: enable config.json emailCapture once ESP endpoint exists.
+6. Redeploy after content changes: `bash software/site/deploy.sh` (lint gate
+   + link check built in).
