@@ -125,28 +125,37 @@ function renderMarkdown(md, linkRewrites) {
       continue;
     }
 
-    // unordered list
-    if (/^-\s+/.test(line)) {
+    // lists (unordered or ordered), with wrapped continuation lines
+    if (/^(-|\d+\.)\s+/.test(line)) {
+      const ordered = /^\d+\.\s/.test(line);
+      const itemStart = ordered ? /^\d+\.\s+/ : /^-\s+/;
+      const otherStart = ordered ? /^-\s+/ : /^\d+\.\s+/;
       const items = [];
-      while (i < lines.length && /^-\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^-\s+/, ""));
-        i++;
+      let current = null;
+      while (i < lines.length) {
+        const l = lines[i];
+        if (itemStart.test(l)) {
+          if (current !== null) items.push(current);
+          current = l.replace(itemStart, "");
+          i++;
+        } else if (
+          current !== null &&
+          !/^\s*$/.test(l) &&
+          !/^\s*\|/.test(l) &&
+          !/^#{1,6}\s/.test(l) &&
+          !/^---\s*$/.test(l) &&
+          !otherStart.test(l)
+        ) {
+          current += " " + l.trim(); // wrapped continuation line
+          i++;
+        } else {
+          break;
+        }
       }
+      if (current !== null) items.push(current);
+      const tag = ordered ? "ol" : "ul";
       out.push(
-        `<ul>${items.map((it) => `<li>${inline(it)}</li>`).join("")}</ul>`
-      );
-      continue;
-    }
-
-    // ordered list
-    if (/^\d+\.\s+/.test(line)) {
-      const items = [];
-      while (i < lines.length && /^\d+\.\s+/.test(lines[i])) {
-        items.push(lines[i].replace(/^\d+\.\s+/, ""));
-        i++;
-      }
-      out.push(
-        `<ol>${items.map((it) => `<li>${inline(it)}</li>`).join("")}</ol>`
+        `<${tag}>${items.map((it) => `<li>${inline(it)}</li>`).join("")}</${tag}>`
       );
       continue;
     }
