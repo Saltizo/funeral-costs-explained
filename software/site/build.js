@@ -196,7 +196,7 @@ function escAttr(s) {
     .replace(/>/g, "&gt;");
 }
 
-function shell({ title, description, keywords, body, canonical, ogType = "website" }) {
+function shell({ title, description, keywords, body, canonical, ogType = "website", jsonLd = "" }) {
   const metaKeywords = keywords && keywords.length
     ? `\n    <meta name="keywords" content="${escAttr(keywords.join(", "))}">`
     : "";
@@ -214,7 +214,7 @@ function shell({ title, description, keywords, body, canonical, ogType = "websit
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escAttr(title)}</title>
-    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaCanonical}${metaOg}
+    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaCanonical}${metaOg}${jsonLd}
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -275,15 +275,34 @@ ${sources}
       </article>
       <p class="back-link"><a href="index.html">&larr; All guides</a></p>`;
   const canonical = CONFIG.url ? `${CONFIG.url}/${article.slug}.html` : "";
+  const description = (meta.description && meta.description.length)
+    ? meta.description
+    : [meta.title, CONFIG.tagline].filter(Boolean).join(". ");
+  // Article structured data (schema.org). \u003c keeps any "<" in content
+  // from ever closing the script tag.
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: meta.title || "",
+    description,
+    datePublished: meta.date || undefined,
+    dateModified: meta.date || undefined,
+    mainEntityOfPage: canonical || undefined,
+    publisher: {
+      "@type": "Organization",
+      name: CONFIG.title,
+      url: CONFIG.url || undefined,
+    },
+  };
+  const jsonLd = `\n    <script type="application/ld+json">${JSON.stringify(articleLd).replace(/</g, "\\u003c")}</script>`;
   return shell({
     title: `${meta.title} | ${CONFIG.title}`,
-    description: (meta.description && meta.description.length)
-      ? meta.description
-      : [meta.title, CONFIG.tagline].filter(Boolean).join(". "),
+    description,
     keywords: meta.keywords,
     body: bodyHtml,
     canonical,
     ogType: "article",
+    jsonLd,
   });
 }
 
@@ -324,12 +343,22 @@ ${list}
         will differ.</p>
       </section>
 ${emailCaptureHtml()}`;
+  const siteLd = CONFIG.url
+    ? `\n    <script type="application/ld+json">${JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: CONFIG.title,
+        description: CONFIG.tagline,
+        url: CONFIG.url,
+      }).replace(/</g, "\\u003c")}</script>`
+    : "";
   return shell({
     title: CONFIG.title,
     description: CONFIG.tagline,
     keywords: ["funeral cost", "funeral planning", "cremation cost", "burial cost"],
     body: bodyHtml,
     canonical: CONFIG.url || undefined,
+    jsonLd: siteLd,
   });
 }
 
