@@ -2,7 +2,7 @@
 title: "Veteran Funeral Benefits: What the VA Covers in 2026"
 keywords: [veteran burial benefits 2026, VA burial allowance, free veteran burial national cemetery, military funeral benefits, VA plot allowance]
 description: "Veteran funeral benefits in 2026: free national cemetery burial, VA burial allowance amounts, eligibility rules, deadlines, and how to apply."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

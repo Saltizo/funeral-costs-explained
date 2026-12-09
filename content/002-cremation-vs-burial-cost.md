@@ -2,7 +2,7 @@
 title: "Cremation vs. Burial: Which Is Cheaper, and by How Much"
 keywords: [cremation vs burial cost, is cremation cheaper than burial, direct cremation cost, funeral cost comparison]
 description: "Cremation versus burial cost compared with NFDA medians: where the difference comes from, cemetery costs families underestimate, and how to choose."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

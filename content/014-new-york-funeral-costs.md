@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in New York? 2026 State Guide"
 keywords: [New York funeral cost, how much does a funeral cost in New York, New York cremation cost, NYC funeral cost, funeral prices New York 2026]
 description: "What a funeral costs in New York in 2026: state averages, the New York City gap, who licenses funeral directors, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

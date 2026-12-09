@@ -2,7 +2,7 @@
 title: "Direct Cremation: What Is Included in the Lowest-Cost Funeral"
 keywords: [direct cremation cost, what is direct cremation, direct cremation what is included, cremation without a service, low cost funeral options]
 description: "Direct cremation cost and what is included: NFDA and 2026 price data, state ranges, what the quote covers, and how to avoid overpaying."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

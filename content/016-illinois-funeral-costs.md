@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in Illinois? 2026 State Guide"
 keywords: [Illinois funeral cost, how much does a funeral cost in Illinois, Chicago funeral cost, Illinois cremation cost, funeral prices Illinois 2026]
 description: "What a funeral costs in Illinois in 2026: state averages, the Chicago premium, how IDFPR regulates funeral directors, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

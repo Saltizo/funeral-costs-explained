@@ -2,7 +2,7 @@
 title: "Green Burial Explained: Costs, Options, What's Included"
 keywords: [green burial cost, natural burial, eco-friendly funeral options, conservation burial, biodegradable casket]
 description: "Green burial explained: what natural burial costs, what is included, cemetery options and price ranges, and how to find a green cemetery."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

@@ -2,7 +2,7 @@
 title: "What to Say at a Funeral: Words, Visits, and What to Avoid"
 keywords: [what to say at a funeral, condolence message examples, what not to say to someone grieving, sympathy card messages, funeral etiquette]
 description: "What to say at a funeral: simple condolence lines that work, phrases to avoid, visitation etiquette, and how to follow up after the service."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

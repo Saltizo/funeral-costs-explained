@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in Georgia? 2026 State Guide"
 keywords: [Georgia funeral cost, how much does a funeral cost in Georgia, Georgia cremation cost, Atlanta funeral cost, funeral prices Georgia 2026]
 description: "What a funeral costs in Georgia in 2026: state averages for burial and cremation, the state board that licenses funeral homes, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

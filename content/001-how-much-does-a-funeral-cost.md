@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in 2026? A Full Breakdown"
 keywords: [funeral cost 2026, average funeral cost, funeral with burial cost, funeral with cremation cost, direct cremation cost]
 description: "What a funeral costs in 2026: NFDA national medians for burial and cremation, the fees families underestimate, and how to compare quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

@@ -2,7 +2,7 @@
 title: "Funeral Pre-Planning Checklist: What to Decide, in What Order"
 keywords: [funeral pre-planning checklist, prepay for a funeral, how to pre-plan a funeral, funeral planning order]
 description: "A step-by-step funeral pre-planning checklist: disposition, service, funding, paperwork, and how to tell your family your wishes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

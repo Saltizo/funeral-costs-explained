@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in Ohio? 2026 State Guide"
 keywords: [Ohio funeral cost, how much does a funeral cost in Ohio, Ohio cremation cost, Ohio burial cost, funeral prices Ohio 2026]
 description: "What a funeral costs in Ohio in 2026: state averages for burial and cremation, the Ohio Board that licenses funeral homes, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in Pennsylvania? 2026 State Guide"
 keywords: [Pennsylvania funeral cost, how much does a funeral cost in Pennsylvania, Philadelphia funeral cost, PA cremation cost, funeral prices Pennsylvania 2026]
 description: "What a funeral costs in Pennsylvania in 2026: state averages, the Philadelphia premium, how the State Board of Funeral Directors works, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

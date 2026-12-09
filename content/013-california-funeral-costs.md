@@ -2,7 +2,7 @@
 title: "How Much Does a Funeral Cost in California? 2026 State Guide"
 keywords: [California funeral cost, how much does a funeral cost in California, California cremation cost, California burial cost, funeral prices California 2026]
 description: "What a funeral costs in California in 2026: state averages for burial and cremation, the Cemetery and Funeral Bureau's role, and how to get real quotes."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

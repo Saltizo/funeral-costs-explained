@@ -2,7 +2,7 @@
 title: "Funeral Costs by State in 2026: A 50-State Comparison"
 keywords: [funeral cost by state, average funeral cost 2026, funeral prices by state, cremation cost by state, burial cost by state]
 description: "What a funeral costs in all 50 states in 2026: burial, cremation with service, direct cremation, cemetery plots, and cremation rates, with sources and dates."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:

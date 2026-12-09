@@ -2,7 +2,7 @@
 title: "How to Pay for a Funeral: Assistance Programs and Payment Options"
 keywords: [how to pay for a funeral, who pays for a funeral, funeral assistance programs, indigent burial, cannot afford a funeral, funeral payment plans]
 description: "Eight ways to pay for a funeral when money is short: Social Security's $255, county indigent burial programs, VA benefits, crime victim compensation, charities, payment plans, the estate, and more."
-status: draft
+status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
