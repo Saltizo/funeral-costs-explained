@@ -28,6 +28,8 @@
 - [x] State-level cost cluster started: 3 new articles (009 50-state comparison hub with full Kiplinger 2026 index table, 010 Texas guide with TFSC/agency routing, 011 Florida guide with Chapter 497 disclosure law). Researched via SearXNG, tfsc.texas.gov + flsenate.gov verified directly
 - [x] Table rendering: build.js wraps tables in a scrollable .table-wrap div; CSS added for mobile overflow. 51-row state table verified rendering (header + 50 states)
 - [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft). Asset buildable agent-side; storefront + price approval still owner-gated (§4)
+- [x] State cluster expanded: 012 Ohio, 013 California, 014 New York guides shipped (ranked 29th, 3rd, 2nd by cost). Regulators verified: Ohio Board of Embalmers and Funeral Directors ( Dept of Commerce), CA Cemetery and Funeral Bureau (cfb.ca.gov, 1-800-952-5210), NY Bureau of Funeral Directing ( Dept of Health) + Division of Cemeteries ( Dept of State). NYC DCA price-list rights read directly
+- [x] SEO: JSON-LD structured data live on all 15 pages (Article schema on 14 guides, WebSite on index), JSON validated at build time
 
 ## Channels
 
@@ -44,10 +46,11 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 1. First digital product: convert products/001 checklist.md → PDF and
    publish once owner creates the storefront account + approves price
    ($9 suggested; see listing.md checklist).
-2. Content cluster expansion: state guides for Texas + Florida shipped
-   (009/010/011). Next: Ohio, California, New York (high volume + high
-   cost states), then a "how to pay for a funeral" cluster.
-3. SEO: JSON-LD (Article/FAQ) schema on article pages; related-links section.
+2. Content cluster expansion: state guides shipped for TX, FL, OH, CA,
+   NY (009-014) + 50-state hub. Next: Georgia, Illinois, Pennsylvania
+   (high-volume states), then a "how to pay for a funeral" cluster.
+3. SEO: JSON-LD Article + WebSite shipped. Remaining: FAQPage schema on
+   Q&A-style pages; related-links section.
 4. Google Search Console: owner adds property (needs their Google account);
    agent adds verification meta tag + redeploys.
 5. Email capture: enable config.json emailCapture once ESP endpoint exists.
