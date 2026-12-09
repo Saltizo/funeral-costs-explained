@@ -30,6 +30,7 @@
 - [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft). Asset buildable agent-side; storefront + price approval still owner-gated (§4)
 - [x] State cluster expanded: 012 Ohio, 013 California, 014 New York guides shipped (ranked 29th, 3rd, 2nd by cost). Regulators verified: Ohio Board of Embalmers and Funeral Directors ( Dept of Commerce), CA Cemetery and Funeral Bureau (cfb.ca.gov, 1-800-952-5210), NY Bureau of Funeral Directing ( Dept of Health) + Division of Cemeteries ( Dept of State). NYC DCA price-list rights read directly
 - [x] SEO: JSON-LD structured data live on all 15 pages (Article schema on 14 guides, WebSite on index), JSON validated at build time
+- [x] State cluster round 2: 015 Georgia, 016 Illinois, 017 Pennsylvania guides shipped (ranks 30th, 13th, 14th by cost). Regulators verified: GA State Board of Funeral Service (SOS), IL IDFPR Division of Professional Regulation, PA State Board of Funeral Directors (DOS)
 
 ## Channels
 
@@ -47,7 +48,7 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    publish once owner creates the storefront account + approves price
    ($9 suggested; see listing.md checklist).
 2. Content cluster expansion: state guides shipped for TX, FL, OH, CA,
-   NY (009-014) + 50-state hub. Next: Georgia, Illinois, Pennsylvania
+   NY, GA, IL, PA (009-017) + 50-state hub. Next: NC, MI, TN, WA
    (high-volume states), then a "how to pay for a funeral" cluster.
 3. SEO: JSON-LD Article + WebSite shipped. Remaining: FAQPage schema on
    Q&A-style pages; related-links section.
