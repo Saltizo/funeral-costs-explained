@@ -379,6 +379,9 @@ function shell({ title, description, keywords, body, canonical, ogType = "websit
     ? `\n    <meta name="keywords" content="${escAttr(keywords.join(", "))}">`
     : "";
   const metaRobots = noindex ? `\n    <meta name="robots" content="noindex">` : "";
+  const metaGsc = CONFIG.googleSiteVerification
+    ? `\n    <meta name="google-site-verification" content="${escAttr(CONFIG.googleSiteVerification)}">`
+    : "";
   const metaCanonical = canonical
     ? `\n    <link rel="canonical" href="${escAttr(canonical)}">\n    <meta property="og:url" content="${escAttr(canonical)}">`
     : "";
@@ -394,7 +397,7 @@ function shell({ title, description, keywords, body, canonical, ogType = "websit
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escAttr(title)}</title>
-    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaRobots}${metaCanonical}${metaOg}${rssLink}${jsonLd}
+    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaRobots}${metaGsc}${metaCanonical}${metaOg}${rssLink}${jsonLd}
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -646,6 +649,12 @@ function build() {
   fs.writeFileSync(path.join(SITE_DIR, "index.html"), homePage(ordered));
   fs.writeFileSync(path.join(SITE_DIR, "404.html"), notFoundPage());
   fs.copyFileSync(path.join(__dirname, "style.css"), path.join(SITE_DIR, "style.css"));
+
+  // Optional Search Console HTML-file verification (googleXXXX.html style).
+  const vf = CONFIG.googleVerificationFile;
+  if (vf && vf.name && vf.content) {
+    fs.writeFileSync(path.join(SITE_DIR, vf.name), vf.content);
+  }
 
   // RSS feed (RFC 822 dates, newest first).
   const rfc = (iso) => {

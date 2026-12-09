@@ -5,5 +5,7 @@
   "emailCapture": {
     "enabled": false,
     "endpoint": ""
-  }
+  },
+  "googleSiteVerification": "",
+  "googleVerificationFile": null
 }
