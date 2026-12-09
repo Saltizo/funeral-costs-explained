@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Content compliance linter — enforces AGENTS.md rules on content/*.md.
+// Content compliance linter: enforces AGENTS.md rules on content/*.md.
 // Usage: node software/site/check.js   (exit 1 on errors, 0 on pass/warnings)
 "use strict";
 
@@ -100,6 +100,16 @@ function lintFile(file) {
     }
   }
 
+  // §9: never use em-dashes (owner rule, 2026-12-09). Check the whole
+  // file including front matter; en-dashes are also banned for the same
+  // reason (price ranges use a plain hyphen or "to").
+  if (raw.includes("—")) {
+    errors.push("em-dash used (§9 bans them; use commas, periods, colons, or parentheses)");
+  }
+  if (raw.includes("–")) {
+    errors.push("en-dash used (§9: price ranges use a plain hyphen or \"to\")");
+  }
+
   // §9 no exclamation marks in customer copy
   if (body.includes("!")) {
     errors.push("exclamation mark in body (§9 bans them in customer copy)");
@@ -110,7 +120,7 @@ function lintFile(file) {
     errors.push("missing not-advice disclaimer (§2)");
   }
 
-  // §9: "what to do, in what order" — ordered list expected
+  // §9: "what to do, in what order": ordered list expected
   if (!/^\d+\.\s/m.test(body)) {
     warnings.push("no ordered steps found (§9 wants what to do, in what order)");
   }
@@ -150,9 +160,45 @@ function main() {
     }
   }
 
-  console.log(`\n${files.length} file(s) checked.`);
+  // products/: lighter pass for customer-facing copy (dashes, banned
+  // phrases, exclamation marks). Product files carry their own front-matter
+  // shape (type/owner/date/source_article), so no required-keys check here.
+  const productsDir = path.join(ROOT, "products");
+  let productCount = 0;
+  if (fs.existsSync(productsDir)) {
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(full);
+        } else if (entry.name.endsWith(".md")) {
+          productCount++;
+          const raw = fs.readFileSync(full, "utf8");
+          const flat = raw.replace(/\s+/g, " ").toLowerCase();
+          const errs = [];
+          if (raw.includes("—")) errs.push("em-dash used (§9 bans them)");
+          if (raw.includes("–")) errs.push("en-dash used (§9: use a plain hyphen or \"to\")");
+          for (const phrase of BANNED_PHRASES) {
+            if (flat.includes(phrase)) errs.push(`banned phrase (§9): "${phrase}"`);
+          }
+          if (raw.includes("!")) errs.push("exclamation mark (§9 bans them in customer copy)");
+          const rel = path.relative(ROOT, full);
+          if (errs.length === 0) {
+            console.log(`PASS  ${rel}`);
+          } else {
+            fail = true;
+            console.log(`FAIL  ${rel}`);
+            for (const e of errs) console.log(`        error: ${e}`);
+          }
+        }
+      }
+    };
+    walk(productsDir);
+  }
+
+  console.log(`\n${files.length} article(s) + ${productCount} product file(s) checked.`);
   if (fail) {
-    console.error("Compliance check FAILED — fix errors before deploying.");
+    console.error("Compliance check FAILED. Fix errors before deploying.");
     process.exit(1);
   }
   console.log("Compliance check passed.");

@@ -196,20 +196,25 @@ function escAttr(s) {
     .replace(/>/g, "&gt;");
 }
 
-function shell({ title, description, keywords, body, canonical }) {
+function shell({ title, description, keywords, body, canonical, ogType = "website" }) {
   const metaKeywords = keywords && keywords.length
     ? `\n    <meta name="keywords" content="${escAttr(keywords.join(", "))}">`
     : "";
   const metaCanonical = canonical
-    ? `\n    <link rel="canonical" href="${escAttr(canonical)}">`
+    ? `\n    <link rel="canonical" href="${escAttr(canonical)}">\n    <meta property="og:url" content="${escAttr(canonical)}">`
     : "";
+  const metaOg = `
+    <meta property="og:site_name" content="${escAttr(CONFIG.title)}">
+    <meta property="og:title" content="${escAttr(title)}">
+    <meta property="og:description" content="${escAttr(description)}">
+    <meta property="og:type" content="${escAttr(ogType)}">`;
   return `<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escAttr(title)}</title>
-    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaCanonical}
+    <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaCanonical}${metaOg}
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
@@ -237,6 +242,13 @@ ${body}
 `;
 }
 
+// Articles carry their title as front matter and the template renders it
+// as the page <h1>. Markdown bodies also start with a matching "# Title"
+// line; strip it so each page has exactly one h1 (no duplicate heading).
+function stripLeadingH1(md) {
+  return md.replace(/^\s*#\s+[^\n]*\n+/, "");
+}
+
 function articlePage(article) {
   const { meta, body } = article;
   const sources =
@@ -254,7 +266,7 @@ function articlePage(article) {
         <h1>${inline(meta.title || "Untitled")}</h1>
         <p class="article-meta">${dateLine}</p>
         <div class="article-body">
-${renderMarkdown(body, article.linkRewrites)
+${renderMarkdown(stripLeadingH1(body), article.linkRewrites)
     .split("\n")
     .map((l) => "          " + l)
     .join("\n")}
@@ -265,10 +277,13 @@ ${sources}
   const canonical = CONFIG.url ? `${CONFIG.url}/${article.slug}.html` : "";
   return shell({
     title: `${meta.title} | ${CONFIG.title}`,
-    description: (meta.title || "") + " — " + (CONFIG.tagline || ""),
+    description: (meta.description && meta.description.length)
+      ? meta.description
+      : [meta.title, CONFIG.tagline].filter(Boolean).join(". "),
     keywords: meta.keywords,
     body: bodyHtml,
     canonical,
+    ogType: "article",
   });
 }
 

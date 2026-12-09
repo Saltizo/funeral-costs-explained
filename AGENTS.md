@@ -186,7 +186,9 @@ Track in `metrics/weekly.md` (committed weekly by whichever agent runs last):
 
 - Calm, plain, warm. Short sentences. No morbidity, no cheerfulness.
 - Banned: "in these difficult times", "specialize in", exclamation marks in
-  customer copy, urgency language ("limited time", "act now").
+  customer copy, urgency language ("limited time", "act now"), em-dashes
+  (never write "—"; use commas, periods, colons, or parentheses instead;
+  price ranges use a plain hyphen or "to").
 - Required in every piece: what to do, in what order, and what it costs
   (with source + date), plus the not-advice disclaimer where relevant.
 

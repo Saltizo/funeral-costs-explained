@@ -1,11 +1,12 @@
 ---
 title: "Green Burial Explained: Costs, Options, What's Included"
 keywords: [green burial cost, natural burial, eco-friendly funeral options, conservation burial, biodegradable casket]
+description: "Green burial explained: what natural burial costs, what is included, cemetery options and price ranges, and how to find a green cemetery."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "EndOfLifeTools, 'Green Burial: What It Is, What It Costs and How It Works' (Dec 1 2026, accessed 2026-12-09) — cites Green Burial Council and Funeral Consumers Alliance"
+  - "EndOfLifeTools, 'Green Burial: What It Is, What It Costs and How It Works' (Dec 1 2026, accessed 2026-12-09); cites Green Burial Council and Funeral Consumers Alliance"
   - "Eulogy Expert, 'Green and Eco-Friendly Funeral Options' (2026, accessed 2026-12-09)"
   - "Funeral Consumers Alliance, funerals.org (accessed 2026-12-09)"
 ---
@@ -44,8 +45,8 @@ above, accessed December 2026):
 
 | Item | Typical range |
 |------|--------------|
-| Plot at a natural or green cemetery | $1,000–$4,000 (Funeral Consumers Alliance) |
-| Biodegradable casket or shroud | $100–$1,500 |
+| Plot at a natural or green cemetery | $1,000-$4,000 (Funeral Consumers Alliance) |
+| Biodegradable casket or shroud | $100-$1,500 |
 | Grave opening and closing | charged by the cemetery |
 
 Compare this with conventional burial, where the plot, vault, and headstone

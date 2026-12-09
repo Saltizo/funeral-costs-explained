@@ -1,11 +1,12 @@
 ---
 title: "Cremation vs. Burial: Which Is Cheaper, and by How Much"
 keywords: [cremation vs burial cost, is cremation cheaper than burial, direct cremation cost, funeral cost comparison]
+description: "Cremation versus burial cost compared with NFDA medians: where the difference comes from, cemetery costs families underestimate, and how to choose."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "NFDA General Price List Study figures (via CNBC 2026, haverstockfuneralhome.com Aug 2026, johnsonfuneralhome.net Aug 2026 — all accessed 2026-12-09)"
+  - "NFDA General Price List Study figures (via CNBC 2026, haverstockfuneralhome.com Aug 2026, johnsonfuneralhome.net Aug 2026; all accessed 2026-12-09)"
   - "NFDA 2023 General Price List Study (via funeralcostanalyzer.com, accessed 2026-12-09)"
   - "NFDA 2025 Cremation & Burial Report, Oct 6 2025 (via content.nfda.org)"
 ---
@@ -19,7 +20,7 @@ National Funeral Directors Association (NFDA) General Price List Study:
 |--------|----------------|
 | Funeral with viewing and burial | about **$8,300** |
 | Funeral with cremation | about **$6,280** |
-| Direct cremation (no service first) | about **$2,645–$2,750** |
+| Direct cremation (no service first) | about **$2,645-$2,750** |
 
 Cremation is now the majority choice: NFDA's 2025 Cremation & Burial Report
 (October 2025) projects a 63.4% cremation rate for 2025, against 31.6% for
@@ -38,10 +39,10 @@ burial.
 
 - The crematory fee
 - An urn (optional, and usually far cheaper than a casket)
-- A service, if you want one — this is the big variable
+- A service, if you want one. This is the big variable.
 
 The gap between "funeral with cremation" ($6,280) and "direct cremation"
-($2,645–$2,750) is mostly the service: the facility, the staff, the
+($2,645-$2,750) is mostly the service: the facility, the staff, the
 preparation for a viewing. If a ceremony matters to your family, that is
 what you are paying for. If it does not, direct cremation is the low-cost
 path, and many families hold a memorial gathering later without a funeral
@@ -50,7 +51,7 @@ home.
 ## The cost families underestimate
 
 Cemetery costs can rival the funeral itself. A plot, vault, and marker at
-some cemeteries cost several thousand dollars — and they are ongoing
+some cemeteries cost several thousand dollars, and they are ongoing
 relations, because cemetery plots come with perpetual care fees in many
 places. Ask the cemetery directly for itemized prices, not just the funeral
 home.

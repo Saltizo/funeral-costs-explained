@@ -1,6 +1,7 @@
 ---
 title: "Funeral Pre-Planning Checklist: What to Decide, in What Order"
 keywords: [funeral pre-planning checklist, prepay for a funeral, how to pre-plan a funeral, funeral planning order]
+description: "A step-by-step funeral pre-planning checklist: disposition, service, funding, paperwork, and how to tell your family your wishes."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
@@ -41,8 +42,8 @@ decision narrows the next one.
    professional.
 
 4. **The place.** For burial: a cemetery plot, and whether you want a
-   traditional, green, or church cemetery. For cremation: where the ashes
-   will go — a cemetery niche, a columbarium, kept at home, or scattered in
+   traditional, green, or church cemetery. For cremation, decide where the ashes
+   will go: a cemetery niche, a columbarium, kept at home, or scattered in
    a permitted location. Scattering rules vary by state and by location;
    check before you plan around scattering.
 
@@ -68,8 +69,8 @@ decision narrows the next one.
 Prepaid plans and packages vary widely. National medians for pay-at-need
 funerals, from the NFDA General Price List Study (via CNBC, 2026): about
 $8,300 for a funeral with viewing and burial, about $6,280 with cremation.
-Ask any funeral home for its General Price List — you have a federal right
-to it — and compare written quotes.
+Ask any funeral home for its General Price List; you have a federal right
+to it. Then compare written quotes.
 
 ## A realistic note
 

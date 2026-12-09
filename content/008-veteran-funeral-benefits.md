@@ -1,6 +1,7 @@
 ---
 title: "Veteran Funeral Benefits: What the VA Covers in 2026"
 keywords: [veteran burial benefits 2026, VA burial allowance, free veteran burial national cemetery, military funeral benefits, VA plot allowance]
+description: "Veteran funeral benefits in 2026: free national cemetery burial, VA burial allowance amounts, eligibility rules, deadlines, and how to apply."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
@@ -31,7 +32,7 @@ Administration):
 - A burial flag
 - A Presidential Memorial Certificate
 
-You can apply in advance to find out whether you qualify — this is
+You can apply in advance to find out whether you qualify. This is
 called a pre-need determination of eligibility (va.gov).
 
 ## Cash allowances (2026 amounts)

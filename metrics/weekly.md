@@ -3,7 +3,7 @@
 ## Status
 
 - **Phase:** 0 → 1 transition (site live)
-- **Lane:** lane-a — cost & planning content (chosen by owner 2026-12-09)
+- **Lane:** lane-a: cost & planning content (chosen by owner 2026-12-09)
 - **Site:** https://saltizo.github.io/funeral-costs-explained/ (deployed 2026-12-09)
 - **Week starting:** 2026-12-09
 - **Revenue to date:** $0
@@ -14,19 +14,22 @@
 - [x] Repo scaffolding created (content/, products/, services/, software/, metrics/, pipeline/, handoff/)
 - [x] Owner picks lane → **lane-a** (cost & planning content)
 - [x] Search tooling working (SearXNG MCP; built-in websearch 402s without API key)
-- [x] Free stack: **hosting done** (GitHub Pages, live 2026-12-09, all pages 200) — ESP/storefront accounts still need owner (§4)
-- [x] First 5 content assets shipped (Phase 0 step 3) — content/001–005, researched + sourced per §6.4, **published on site**
+- [x] Free stack: **hosting done** (GitHub Pages, live 2026-12-09, all pages 200). ESP/storefront accounts still need owner (§4)
+- [x] First 5 content assets shipped (Phase 0 step 3): content/001-005, researched + sourced per §6.4, **published on site**
 - [x] Static site generator built (software/site/, zero deps) + deploy.sh SOP; gitignore anchoring bug fixed (63c57e7)
-- [x] Phase 1 content velocity: 3 new long-tail articles (006 what-to-say, 007 direct cremation, 008 veteran benefits) — researched via SearXNG, va.gov amounts verified directly
-- [x] Content compliance linter (software/site/check.js): enforces §2 disclaimer, §9 banned phrases/exclamation marks, front-matter, dated sources, internal links; wired as deploy gate + post-deploy link check
-- [x] Fixed 003 disclaimer (was missing "medical/financial" per §2 wording — caught by new linter)
-- [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft) — asset buildable agent-side; storefront + price approval still owner-gated (§4)
+- [x] Phase 1 content velocity: 3 new long-tail articles (006 what-to-say, 007 direct cremation, 008 veteran benefits): researched via SearXNG, va.gov amounts verified directly
+- [x] Content compliance linter (software/site/check.js): enforces §2 disclaimer, §9 banned phrases/exclamation marks/em-dashes/en-dashes, front-matter, dated sources, internal links; also lints products/ (dashes, banned phrases, exclamation marks); wired as deploy gate + post-deploy link check
+- [x] Fixed 003 disclaimer (was missing "medical/financial" per §2 wording; caught by new linter)
+- [x] Full page audit + fixes: em-dash rule added to AGENTS.md §9 (owner directive 2026-12-09) and enforced in linter; all em/en-dashes scrubbed from content, products, internal docs, and site template
+- [x] Audit fix: unique meta description per page (description front-matter + build.js support; was title+tagline duplicates); Open Graph tags added (og:title/description/type/url/site_name)
+- [x] Audit fix: duplicate h1 on every article page (markdown "# Title" duplicated the template h1); build.js now strips the leading markdown H1. Verified: 1 h1 per page, all cross-links resolve, li counts match sources, sitemap (9 URLs) + robots healthy
+- [x] First digital product drafted: products/001-preplanning-checklist (fillable checklist + Gumroad listing draft). Asset buildable agent-side; storefront + price approval still owner-gated (§4)
 
 ## Channels
 
 | Channel | Impressions | Clicks | Subs | Sales | Revenue | Notes |
 |---------|------------|--------|------|-------|---------|-------|
-| website | — | — | — | — | $0 | live 2026-12-09; Search Console not yet verified |
+| website | - | - | - | - | $0 | live 2026-12-09; Search Console not yet verified |
 
 ## Kill-criteria watch
 

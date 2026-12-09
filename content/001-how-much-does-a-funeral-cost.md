@@ -1,11 +1,12 @@
 ---
 title: "How Much Does a Funeral Cost in 2026? A Full Breakdown"
 keywords: [funeral cost 2026, average funeral cost, funeral with burial cost, funeral with cremation cost, direct cremation cost]
+description: "What a funeral costs in 2026: NFDA national medians for burial and cremation, the fees families underestimate, and how to compare quotes."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "CNBC, 'How much does a funeral cost in 2026?' (accessed 2026-12-09) — NFDA General Price List Study figures"
+  - "CNBC, 'How much does a funeral cost in 2026?' (accessed 2026-12-09); NFDA General Price List Study figures"
   - "NFDA 2023 General Price List Study (via funeralcostanalyzer.com, accessed 2026-12-09)"
   - "NFDA 2025 Cremation & Burial Report, Oct 6 2025 (via content.nfda.org)"
 ---
@@ -18,7 +19,7 @@ Funeral Directors Association (NFDA) General Price List Study:
 
 - **Funeral with viewing and burial:** about **$8,300**
 - **Funeral with cremation:** about **$6,280**
-- **Direct cremation** (no viewing or ceremony first): about **$2,645–$2,750**
+- **Direct cremation** (no viewing or ceremony first): about **$2,645-$2,750**
 
 These are medians, not averages. Half of families pay less, half pay more.
 Prices vary a lot by region, funeral home, and the choices you make.
@@ -30,7 +31,7 @@ A funeral bill has two parts.
 **1. Funeral home charges.** These cover the funeral home's own services:
 
 - Basic services fee (planning, paperwork, coordination)
-- Embalming and body preparation (usually optional — see the note below)
+- Embalming and body preparation (usually optional; see the note below)
 - Transportation of the deceased
 - Use of facilities for a viewing or ceremony
 - The casket or urn

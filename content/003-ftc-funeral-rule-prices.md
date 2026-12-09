@@ -1,6 +1,7 @@
 ---
 title: "The FTC Funeral Rule: Your Right to Know Funeral Prices"
 keywords: [FTC funeral rule, funeral price list, casket price list, funeral consumer rights, general price list]
+description: "Your rights under the FTC Funeral Rule: itemized prices by phone, the General Price List, casket price lists, and what funeral homes cannot require."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09

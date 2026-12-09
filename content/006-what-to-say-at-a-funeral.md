@@ -1,12 +1,13 @@
 ---
 title: "What to Say at a Funeral: Words, Visits, and What to Avoid"
 keywords: [what to say at a funeral, condolence message examples, what not to say to someone grieving, sympathy card messages, funeral etiquette]
+description: "What to say at a funeral: simple condolence lines that work, phrases to avoid, visitation etiquette, and how to follow up after the service."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
 sources:
   - "John F. Fluehr & Sons, 'What to Say (and What Not to Say) to Someone Who Is Grieving', Mar 24 2026 (fluehrfuneralhome.com, accessed 2026-12-09)"
-  - "Disciple Press, 'What to Say — and Not Say — When Offering Condolences at a Funeral', Nov 5 2026 (disciplepress.com, accessed 2026-12-09)"
+  - "Disciple Press, 'What to Say and Not Say When Offering Condolences at a Funeral', Nov 5 2026 (disciplepress.com, accessed 2026-12-09)"
   - "H.A. Kebbel Funeral Home, 'Funeral Etiquette' (kebbelfuneralhome.com, accessed 2026-12-09)"
   - "1800Flowers Petal Talk, 'What to Write in a Sympathy Card', Dec 5 2025 (1800flowers.com, accessed 2026-12-09)"
 ---
@@ -33,7 +34,7 @@ what happened and offer care. (Fluehr & Sons, Mar 2026)
 ## Use the name, share a memory
 
 Say the person's name. Families often worry the person will fade from
-memory. A specific memory — a habit, a phrase, a favorite meal — tells
+memory. A specific memory (a habit, a phrase, a favorite meal) tells
 them the person is still present in how others remember them.
 
 "I will never forget how your dad laughed" lands better than any polished
@@ -69,11 +70,11 @@ When in doubt, keep it simple and heartfelt. (Disciple Press, Nov 2026)
 5. **Leave when you can.** You do not owe anyone hours of your time, and
    the family will be exhausted too.
 
-## Follow up — this is what people forget
+## Follow up: this is what people forget
 
 The flowers stop. The calls slow down. Grief in week six is just as heavy
-as grief in week one. A message two weeks later — "Thinking of you. No
-need to reply" — often lands harder than anything said at the service.
+as grief in week one. A message two weeks later ("Thinking of you. No
+need to reply") often lands harder than anything said at the service.
 (Fluehr & Sons, Mar 2026)
 
 Offer specific help instead of "let me know if you need anything": "I am

@@ -1,5 +1,5 @@
 ---
-title: "Gumroad listing draft — Funeral Pre-Planning Checklist"
+title: "Gumroad listing draft: Funeral Pre-Planning Checklist"
 type: listing-draft
 status: draft
 owner: agent-lane-a
@@ -14,7 +14,7 @@ ready to paste once the account exists. Owner approves final price.
 ## Product
 
 - **Name:** Funeral Pre-Planning Checklist (Fillable PDF)
-- **Suggested price:** $9 (AGENTS.md range $5–19; owner sets final)
+- **Suggested price:** $9 (AGENTS.md range $5-19; owner sets final)
 - **Format:** PDF, printable, with fillable fields; flat print version
   included
 - **Category:** Writing & Publishing / Templates (Gumroad taxonomy:
@@ -23,15 +23,15 @@ ready to paste once the account exists. Owner approves final price.
 ## One-liner
 
 A fillable checklist that walks you through funeral decisions in the
-order that works — disposition, service, funding, paperwork — so your
+order that works: disposition, service, funding, and paperwork, so your
 family never has to guess what you wanted.
 
 ## Description (long)
 
 Planning a funeral is one of the few tasks nobody teaches you. This
 checklist puts the decisions in the order that works: each one narrows
-the next. Work through nine sections — from burial-versus-cremation to
-the paperwork nobody thinks about until it matters — check the boxes,
+the next. Work through nine sections, from burial-versus-cremation to
+the paperwork nobody thinks about until it matters. Check the boxes,
 fill in the blanks, and finish with a signed wishes statement your
 family can actually find.
 
@@ -53,7 +53,7 @@ helping aging parents, and veterans' families (VA benefits are noted).
 - It is not legal, medical, or financial advice.
 - It is not a substitute for talking to a funeral home or a licensed
   professional.
-- It does not sell or arrange funeral services — we are not a funeral
+- It does not sell or arrange funeral services. We are not a funeral
   provider.
 
 ## Transparency (AGENTS.md §2, §6.6)

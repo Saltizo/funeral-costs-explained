@@ -1,6 +1,7 @@
 ---
 title: "Direct Cremation: What Is Included in the Lowest-Cost Funeral"
 keywords: [direct cremation cost, what is direct cremation, direct cremation what is included, cremation without a service, low cost funeral options]
+description: "Direct cremation cost and what is included: NFDA and 2026 price data, state ranges, what the quote covers, and how to avoid overpaying."
 status: draft
 owner: agent-lane-a
 date: 2026-12-09
@@ -15,7 +16,7 @@ sources:
 
 Direct cremation is a cremation with no viewing or funeral service
 beforehand. The person is cremated soon after death, the ashes are
-returned to the family, and any memorial can be held later — or not at
+returned to the family, and any memorial can be held later, or not at
 all.
 
 It is the lowest-cost funeral option, and a growing share of families
@@ -29,14 +30,14 @@ cremation rate for 2025, and direct cremation now accounts for roughly
 |--------|--------|--------|
 | NFDA median, direct cremation | about **$2,645** | NFDA 2023 GPLS |
 | US average, 2026 | about **$2,203** | Funeralocity data via US Funerals, Oct 2026 |
-| Typical national range | **$800–$4,000** | Cremation Institute, 2026 |
+| Typical national range | **$800-$4,000** | Cremation Institute, 2026 |
 
-State averages vary widely — from about $1,332 (Oregon) to $3,183 (North
+State averages vary widely, from about $1,332 (Oregon) to $3,183 (North
 Dakota), per US Funerals Online's October 2026 review. Provider-reported
-ranges by state include California $525–$4,500, Texas $695–$3,600,
-Florida $595–$3,950, and New York $950–$5,200.
+ranges by state include California $525-$4,500, Texas $695-$3,600,
+Florida $595-$3,950, and New York $950-$5,200.
 
-## What is included — and what is not
+## What is included, and what is not
 
 Most direct cremation prices include:
 
@@ -51,7 +52,7 @@ Not included:
 - A viewing or visitation
 - A funeral or memorial service
 - Embalming or body preparation
-- An urn beyond the basic one — urns are optional and cost far less than
+- An urn beyond the basic one; urns are optional and cost far less than
   a casket
 
 ## How it works, in order
@@ -67,7 +68,7 @@ Not included:
 5. **Return of ashes.** Typically within one to two weeks.
 6. **A memorial, if you want one.** Later, wherever the family chooses.
    Because nothing is bundled, a memorial costs only what you choose to
-   spend on it — a gathering at home is free.
+   spend on it. A gathering at home is free.
 
 ## How to avoid overpaying
 
@@ -82,7 +83,7 @@ Not included:
 - **Watch for unnecessary add-ons.** Embalming is not required for
   cremation, and a basic container meets legal requirements.
 
-## When direct cremation fits — and when it does not
+## When direct cremation fits, and when it does not
 
 It fits when cost is the priority, when the family wants a private
 farewell, or when they would rather hold a memorial later with the ashes
@@ -91,7 +92,7 @@ present.
 It may not fit when the family needs a viewing to begin grieving, when a
 faith tradition expects the body present at a service soon after death,
 or when the person's own wishes named a service first. Some faith
-traditions have specific rules about cremation — check with family and
+traditions have specific rules about cremation. Check with family and
 faith community before deciding. Neither choice is the "right" one. See
 [cremation vs. burial](002-cremation-vs-burial-cost.md) for the fuller
 comparison.

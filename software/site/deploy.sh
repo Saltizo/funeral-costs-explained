@@ -40,7 +40,7 @@ for attempt in 1 2 3 4 5 6; do
   echo "  waiting for Pages build (attempt ${attempt}: ${status})..."
 done
 if [ "$ok" != "1" ]; then
-  echo "WARN: index did not return 200 after retries — check ${URL}/ manually." >&2
+  echo "WARN: index did not return 200 after retries. Check ${URL}/ manually." >&2
   exit 0
 fi
 
