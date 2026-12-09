@@ -133,7 +133,9 @@ The funeral home does not set those prices.
    columns above.
 6. If the deceased was a veteran, check [VA burial benefits](008-veteran-funeral-benefits.md)
    before spending anything. Some benefits can cover the funeral.
-7. If a provider will not give prices in writing, complain to your state
+7. If money is short, see our guide to [assistance programs and payment
+   options](018-how-to-pay-for-a-funeral.md) before signing a contract.
+8. If a provider will not give prices in writing, complain to your state
    licensing board and the FTC.
 
 ## What the numbers mean

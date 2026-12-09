@@ -79,6 +79,14 @@ Funeral costs do not usually drop if you wait. Prices vary more between
 providers than over time. If cost is the main concern, comparing providers
 matters more than timing.
 
+## Related guides
+
+- [Funeral costs by state in 2026](009-funeral-cost-by-state.md)
+- [How to pay for a funeral: assistance and payment options](018-how-to-pay-for-a-funeral.md)
+- [Cremation vs burial cost compared](002-cremation-vs-burial-cost.md)
+- [Direct cremation explained](007-direct-cremation-explained.md)
+- [Your rights under the FTC Funeral Rule](003-ftc-funeral-rule-prices.md)
+
 ---
 
 *This is general information, not legal, medical, or financial advice.
