@@ -17,10 +17,13 @@ node software/site/check.js
 
 node software/site/build.js
 
-# Record the index hash before the orphan-branch cleanup removes site/, so
-# the post-deploy check can verify the CDN is serving the new build
-# (status codes alone miss stale caches).
-expected_index_hash=$(sha256sum site/index.html | cut -d " " -f 1)
+# Record hashes for the whole build before the orphan-branch cleanup
+# removes site/, so the post-deploy check can verify the CDN is serving
+# the new build for every file, not just the index (status codes alone
+# miss stale caches, and Pages propagates per-URL: the index can be
+# fresh while article pages still serve the old build).
+manifest=$(mktemp)
+( cd site && find . -type f | sort | xargs sha256sum ) > "$manifest"
 
 git branch -D gh-pages-deploy 2>/dev/null || true
 git checkout -q --orphan gh-pages-deploy
@@ -36,19 +39,23 @@ git clean -fq
 URL=$(node -e "process.stdout.write(require('./software/site/config.json').url)")
 echo "Deployed. Live at: ${URL}/"
 
-# Post-deploy verification (soft): CDN propagation can take a minute or two.
-# Wait until the live index byte-matches the build we just pushed, not just
-# returns 200 (a stale cache also returns 200).
+# Post-deploy verification (soft): CDN propagation can take a minute or
+# two per URL. Wait until every live file byte-matches the build we just
+# pushed, not just the index.
 ok=0
 for attempt in 1 2 3 4 5 6 7 8; do
   sleep 12
-  status=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "${URL}/index.html" || echo 000)
-  live_hash=$({ curl -s --max-time 10 "${URL}/index.html" || true; } | sha256sum | cut -d " " -f 1)
-  if [ "$status" = "200" ] && [ "$live_hash" = "$expected_index_hash" ]; then ok=1; break; fi
-  echo "  waiting for Pages to serve the new build (attempt ${attempt}: status ${status})..."
+  mismatch=0
+  while read -r hash path; do
+    live=$({ curl -s --max-time 10 "${URL}/${path#./}" || true; } | sha256sum | cut -d " " -f 1)
+    [ "$live" = "$hash" ] || mismatch=$((mismatch + 1))
+  done < "$manifest"
+  if [ "$mismatch" = "0" ]; then ok=1; break; fi
+  echo "  waiting for Pages to serve the new build (attempt ${attempt}: ${mismatch} file(s) stale)..."
 done
+rm -f "$manifest"
 if [ "$ok" != "1" ]; then
-  echo "WARN: live index did not match the pushed build after retries. Check ${URL}/ manually." >&2
+  echo "WARN: live files did not match the pushed build after retries. Check ${URL}/ manually." >&2
   exit 0
 fi
 

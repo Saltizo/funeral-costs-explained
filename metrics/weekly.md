@@ -38,6 +38,7 @@
 - [x] State cluster round 4: 021 Tennessee (rank 41, Board of Funeral Directors and Embalmers/Burial Services under Dept of Commerce and Insurance, online license verification + complaint portal) and 022 Washington (rank 11, Dept of Licensing + seven-member Funeral and Cemetery Board, dfccompliance@dol.wa.gov complaints) published
 - [x] Content gap closed: 002 cremation-vs-burial had zero internal links; related-guides section added (6 links). All 22 articles now internally cross-linked
 - [x] Sources made clickable: build.js auto-links bare domains/paths in the Sources section; missing publisher URLs added to front-matter (Kiplinger, CNBC, GetMemorial, Funeralocity, EndOfLifeTools, Eulogy Expert). Sweep verified: zero unlinked source lines across all 22 articles
+- [x] deploy.sh hardening: post-deploy check now hash-verifies every built file (index, all articles, feed, sitemap, 404, css), not just index.html. Closes the gap where Pages propagated the index but article pages lagged stale
 
 ## Channels
 
