@@ -35,6 +35,8 @@
 - [x] State cluster round 3 (drafts): 019 North Carolina (rank 28, NCBFS licensee lookup + complaint form) and 020 Michigan (rank 24, LARA Board of Examiners in Mortuary Science, complaints via MiCLEAR) written and linted
 - [x] Layout overhaul shipped: topic-grouped home page with description cards, per-article table of contents, breadcrumbs, reading time, auto "Keep reading" related block (deduped when an article has its own related section), RSS feed, noindex 404 page, dark mode, print styles, skip link + focus-visible styles, zebra tables with sticky header and sticky first column on the 50-state table. Verified with headless-browser screenshots at desktop and 390px mobile widths
 - [x] Google Search Console property verified (HTML tag method, owner's account, agent-driven authenticated session). §7 traffic metrics unblocked; data accumulation starts 2026-12-09, first readable window in 1-3 days
+- [x] State cluster round 4: 021 Tennessee (rank 41, Board of Funeral Directors and Embalmers/Burial Services under Dept of Commerce and Insurance, online license verification + complaint portal) and 022 Washington (rank 11, Dept of Licensing + seven-member Funeral and Cemetery Board, dfccompliance@dol.wa.gov complaints) published
+- [x] Content gap closed: 002 cremation-vs-burial had zero internal links; related-guides section added (6 links). All 22 articles now internally cross-linked
 
 ## Channels
 
@@ -51,13 +53,13 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 1. First digital product: convert products/001 checklist.md → PDF and
    publish once owner creates the storefront account + approves price
    ($9 suggested; see listing.md checklist).
-2. Content cluster expansion: state guides shipped for TX, FL, OH, CA,
-   NY, GA, IL, PA (009-017) + 50-state hub; NC and MI drafted (019-020,
-   status draft). Next: TN, WA guides, then flip 019-020 to published.
+2. Content cluster expansion: state guides shipped for 12 states
+   (TX, FL, OH, CA, NY, GA, IL, PA, NC, MI, TN, WA) + 50-state hub.
+   Remaining 38 states: pick by search demand once Search Console data
+   arrives, not by coverage for its own sake.
    Payment cluster opened with 018; candidate follow-ups: "indigent
    burial by state" detail page, "funeral payment plans vs loans".
-   Content gap: 002 has no internal links to other guides; add a
-   related-guides section there.
+   002 internal-link gap closed 2026-12-09 (related-guides section).
 3. SEO: JSON-LD Article + WebSite shipped; related-links section now
    automatic. Remaining: FAQPage schema on Q&A-style pages.
 4. Google Search Console: DONE 2026-12-09 (property verified, HTML tag).

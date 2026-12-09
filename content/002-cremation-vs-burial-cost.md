@@ -74,6 +74,15 @@ Neither choice is the "right" one. Both are handled respectfully by
 licensed funeral homes. The cost difference is real, but so is the
 difference in what each option gives your family.
 
+## Related guides
+
+- [How much does a funeral cost? The national picture](001-how-much-does-a-funeral-cost.md)
+- [Direct cremation explained](007-direct-cremation-explained.md)
+- [Funeral costs by state: 50-state comparison](009-funeral-cost-by-state.md)
+- [Your rights under the FTC Funeral Rule](003-ftc-funeral-rule-prices.md)
+- [Pre-planning checklist](004-funeral-preplanning-checklist.md)
+- [How to pay for a funeral](018-how-to-pay-for-a-funeral.md)
+
 ---
 
 *This is general information, not legal, medical, or financial advice.
