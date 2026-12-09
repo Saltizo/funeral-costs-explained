@@ -7,7 +7,7 @@ owner: agent-lane-a
 date: 2026-12-09
 sources:
   - "FTC Consumer Advice, 'Funeral Costs and Pricing Checklist' (consumer.ftc.gov, accessed 2026-12-09)"
-  - "NFDA General Price List Study figures (via CNBC 2026, accessed 2026-12-09)"
+  - "NFDA General Price List Study figures (via CNBC 2026, cnbc.com/select/how-much-does-funeral-cost, accessed 2026-12-09)"
 ---
 
 # Funeral Pre-Planning Checklist: What to Decide, in What Order

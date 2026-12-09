@@ -6,7 +6,7 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "CNBC, 'How much does a funeral cost in 2026?' (accessed 2026-12-09); NFDA General Price List Study figures"
+  - "CNBC, 'How much does a funeral cost in 2026?' (cnbc.com/select/how-much-does-funeral-cost, accessed 2026-12-09); NFDA General Price List Study figures"
   - "NFDA 2023 General Price List Study (via funeralcostanalyzer.com, accessed 2026-12-09)"
   - "NFDA 2025 Cremation & Burial Report, Oct 6 2025 (via content.nfda.org)"
 ---

@@ -6,8 +6,8 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "EndOfLifeTools, 'Green Burial: What It Is, What It Costs and How It Works' (Dec 1 2026, accessed 2026-12-09); cites Green Burial Council and Funeral Consumers Alliance"
-  - "Eulogy Expert, 'Green and Eco-Friendly Funeral Options' (2026, accessed 2026-12-09)"
+  - "EndOfLifeTools, 'Green Burial: What It Is, What It Costs and How It Works' (Dec 1 2026; endoflifetools.com/blog/green-burial-guide, accessed 2026-12-09); cites Green Burial Council and Funeral Consumers Alliance"
+  - "Eulogy Expert, 'Green and Eco-Friendly Funeral Options' (2026; eulogyexpert.com/posts/green-eco-friendly-funeral, accessed 2026-12-09)"
   - "Funeral Consumers Alliance, funerals.org (accessed 2026-12-09)"
 ---
 

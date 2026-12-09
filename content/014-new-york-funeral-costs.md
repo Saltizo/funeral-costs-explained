@@ -6,7 +6,7 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026, accessed 2026-12-09), New York row of the 2026 National Funeral Cost Index, including the $14,040 New York City traditional burial median"
+  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026; kiplinger.com/retirement/estate-planning/the-cost-of-dying-burial-and-cremation-prices-by-state, accessed 2026-12-09), New York row of the 2026 National Funeral Cost Index, including the $14,040 New York City traditional burial median"
   - "NYC Department of Consumer Affairs, 'Consumer Tips When Working With a Funeral Home' (nyc.gov, accessed 2026-12-09): General Price List rights, licensed funeral director role"
   - "New York State Department of Health, Bureau of Funeral Directing (health.ny.gov, referenced 2026-12-09); New York State Department of State, Division of Cemeteries (dos.ny.gov, referenced 2026-12-09)"
   - "NFDA 2025 Cremation & Burial Report (nfda.org, accessed 2026-12-09): 63.4% projected 2025 cremation rate"

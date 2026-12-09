@@ -65,6 +65,19 @@ function inline(s) {
   return s;
 }
 
+// Auto-link bare domains and domain+paths (e.g. "cfb.ca.gov",
+// "va.gov/burials-memorials/eligibility") so source citations are
+// clickable without needing markdown link syntax in front-matter.
+function linkifyDomains(s) {
+  return s.replace(
+    /\b((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})(\/[^\s()<>;,]*)?/gi,
+    (_m, domain, path) => {
+      const shown = `${domain}${path || ""}`;
+      return `<a href="https://${shown}" rel="noopener">${shown}</a>`;
+    }
+  );
+}
+
 function renderMarkdown(md, linkRewrites) {
   const lines = md.split("\n");
   const out = [];
@@ -445,7 +458,7 @@ function articlePage(article) {
       ? `
       <section class="sources">
         <h2>Sources</h2>
-        <ul>${meta.sources.map((s) => `<li>${inline(s)}</li>`).join("")}</ul>
+        <ul>${meta.sources.map((s) => `<li>${linkifyDomains(inline(s))}</li>`).join("")}</ul>
       </section>`
       : "";
   const dateLine = meta.date

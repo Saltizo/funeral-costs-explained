@@ -6,8 +6,8 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026, accessed 2026-12-09): $3,000 to $8,000 in extras on top of the service price; SSA $255 lump sum unchanged since 1954"
-  - "GetMemorial, 'You Cannot Afford the Funeral: What Actually Exists to Help' (Oct 10 2026, accessed 2026-12-09): county indigent burial programs, SSA $255 application rules, crime victim compensation"
+  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026; kiplinger.com/retirement/estate-planning/the-cost-of-dying-burial-and-cremation-prices-by-state, accessed 2026-12-09): $3,000 to $8,000 in extras on top of the service price; SSA $255 lump sum unchanged since 1954"
+  - "GetMemorial, 'You Cannot Afford the Funeral: What Actually Exists to Help' (Oct 10 2026; getmemorial.com/blog/cannot-afford-a-funeral, accessed 2026-12-09): county indigent burial programs, SSA $255 application rules, crime victim compensation"
   - "Funeral Consumers Alliance, 'Financial Assistance for Final Arrangements' (funerals.org, accessed 2026-12-09): SSA lump sum, charity assistance"
   - "Napa County, CA, Indigent Burial Program (napacounty.gov, accessed 2026-12-09): county program example"
   - "Social Security Administration, Lump-Sum Death Benefit page (ssa.gov, referenced via the sources above, accessed 2026-12-09)"

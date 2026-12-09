@@ -6,7 +6,7 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026, accessed 2026-12-09), Illinois row of the 2026 National Funeral Cost Index"
+  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026; kiplinger.com/retirement/estate-planning/the-cost-of-dying-burial-and-cremation-prices-by-state, accessed 2026-12-09), Illinois row of the 2026 National Funeral Cost Index"
   - "Illinois Department of Financial and Professional Regulation, Division of Professional Regulation complaint pages (idfpr.illinois.gov, accessed 2026-12-09): funeral director and embalmer licensing"
   - "Illinois Comptroller press statement on Chicago funeral home operations (illinoiscomptroller.gov, Nov 10 2026, accessed 2026-12-09): IDFPR licenses and disciplines funeral directors and embalmers"
   - "NFDA 2025 Cremation & Burial Report (nfda.org, accessed 2026-12-09): 63.4% projected 2025 cremation rate"

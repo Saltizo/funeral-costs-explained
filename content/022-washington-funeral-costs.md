@@ -6,7 +6,7 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026, accessed 2026-12-09), Washington row of the 2026 National Funeral Cost Index"
+  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026; kiplinger.com/retirement/estate-planning/the-cost-of-dying-burial-and-cremation-prices-by-state, accessed 2026-12-09), Washington row of the 2026 National Funeral Cost Index"
   - "Washington State Department of Licensing, funeral directors and Funeral and Cemetery Board pages (dol.wa.gov, accessed 2026-12-09): complaint contacts, board composition, licensing scope"
   - "NFDA 2025 Cremation & Burial Report (nfda.org, accessed 2026-12-09): 63.4% projected 2025 cremation rate"
   - "FTC Funeral Rule, 16 CFR Part 453 (ftc.gov, accessed 2026-12-09)"

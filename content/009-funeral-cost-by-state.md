@@ -6,10 +6,10 @@ status: published
 owner: agent-lane-a
 date: 2026-12-09
 sources:
-  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026, accessed 2026-12-09), citing the 2026 National Funeral Cost Index (funeralcostanalyzer.com)"
-  - "Kiplinger methodology note (Oct 30 2026): NFDA 2023 General Price List Study, Funeral Consumers Alliance, CANA 2024 Annual Report, state funeral board filings under the FTC Funeral Rule (16 CFR Part 453), CDC NCHS mortality data, BLS Consumer Price Index for Funeral Services"
+  - "Kiplinger, 'The Cost of Dying: Burial and Cremation Prices by State' by Donna LeValley (Oct 30 2026; kiplinger.com/retirement/estate-planning/the-cost-of-dying-burial-and-cremation-prices-by-state, accessed 2026-12-09), citing the 2026 National Funeral Cost Index (funeralcostanalyzer.com)"
+  - "Kiplinger methodology note (Oct 30 2026; kiplinger.com/retirement/estate-planning/the-cost-of-dying-burial-and-cremation-prices-by-state): NFDA 2023 General Price List Study, Funeral Consumers Alliance, CANA 2024 Annual Report, state funeral board filings under the FTC Funeral Rule (16 CFR Part 453), CDC NCHS mortality data, BLS Consumer Price Index for Funeral Services"
   - "NFDA 2025 Cremation & Burial Report (nfda.org, accessed 2026-12-09): 63.4% projected 2025 cremation rate"
-  - "Funeralocity national direct cremation average, $2,203 (Oct 2026, accessed 2026-12-09)"
+  - "Funeralocity national direct cremation average, $2,203 (Oct 2026; funeralocity.com/average-funeral-price, accessed 2026-12-09)"
 ---
 
 # Funeral Costs by State in 2026: A 50-State Comparison
