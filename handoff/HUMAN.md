@@ -10,6 +10,8 @@ agent work except where noted.
 
 ## Non-blocking (needed before first sale, not before first build)
 
+- [ ] Site name approval — placeholder "Funeral Costs Explained" (software/site/config.json); rename = edit config + rebuild
+
 - [ ] Payment rails: Stripe / PayPal / Ko-fi account (identity verification required)
 - [ ] Business email (free tier: Zoho / Gmail)
 - [ ] ESP account (free tier: MailerLite / Brevo) — can be created by agent draft, owner clicks verify

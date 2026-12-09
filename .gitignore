@@ -1,0 +1,4 @@
+# build output (regenerate: node software/site/build.js)
+site/
+node_modules/
+.DS_Store
