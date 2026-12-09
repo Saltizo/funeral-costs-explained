@@ -395,6 +395,10 @@ function shell({ title, description, keywords, body, canonical, ogType = "websit
   const metaGsc = CONFIG.googleSiteVerification
     ? `\n    <meta name="google-site-verification" content="${escAttr(CONFIG.googleSiteVerification)}">`
     : "";
+  const analyticsScript =
+    CONFIG.analytics && CONFIG.analytics.goatcounterCode
+      ? `\n    <script data-goatcounter="https://${escAttr(CONFIG.analytics.goatcounterCode)}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
+      : "";
   const metaCanonical = canonical
     ? `\n    <link rel="canonical" href="${escAttr(canonical)}">\n    <meta property="og:url" content="${escAttr(canonical)}">`
     : "";
@@ -411,7 +415,7 @@ function shell({ title, description, keywords, body, canonical, ogType = "websit
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escAttr(title)}</title>
     <meta name="description" content="${escAttr(description)}">${metaKeywords}${metaRobots}${metaGsc}${metaCanonical}${metaOg}${rssLink}${jsonLd}
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">${analyticsScript}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

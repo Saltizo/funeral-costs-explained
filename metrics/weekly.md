@@ -39,6 +39,7 @@
 - [x] Content gap closed: 002 cremation-vs-burial had zero internal links; related-guides section added (6 links). All 22 articles now internally cross-linked
 - [x] Sources made clickable: build.js auto-links bare domains/paths in the Sources section; missing publisher URLs added to front-matter (Kiplinger, CNBC, GetMemorial, Funeralocity, EndOfLifeTools, Eulogy Expert). Sweep verified: zero unlinked source lines across all 22 articles
 - [x] deploy.sh hardening: post-deploy check now hash-verifies every built file (index, all articles, feed, sitemap, 404, css), not just index.html. Closes the gap where Pages propagated the index but article pages lagged stale
+- [x] Account setup (agent-driven, xensiv@gmail.com, via authenticated Camoufox session): **MailerLite** ESP created (onboarding blocked on owner physical address for CAN-SPAM); **Gumroad** storefront created + email confirmed (payout method still owner-gated); **GoatCounter** analytics created + email verified, tracking script wired into build.js and live on all pages. Unique passwords stored in gitignored .secrets/accounts.txt. Full status in handoff/HUMAN.md
 
 ## Channels
 
@@ -53,8 +54,9 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 ## Next session should
 
 1. First digital product: convert products/001 checklist.md → PDF and
-   publish once owner creates the storefront account + approves price
-   ($9 suggested; see listing.md checklist).
+   publish on Gumroad (account created 2026-12-09). Blocked only on the
+   owner connecting a payout method; price approval ($9 suggested; see
+   listing.md checklist) still needed.
 2. Content cluster expansion: state guides shipped for 12 states
    (TX, FL, OH, CA, NY, GA, IL, PA, NC, MI, TN, WA) + 50-state hub.
    Remaining 38 states: pick by search demand once Search Console data
@@ -67,6 +69,10 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 4. Google Search Console: DONE 2026-12-09 (property verified, HTML tag).
    Next: read impressions/clicks from the authenticated session in the
    weekly review; expect empty data for the first 1-3 days.
-5. Email capture: enable config.json emailCapture once ESP endpoint exists.
+5. Email capture: MailerLite account created 2026-12-09. Once the owner
+   supplies a physical address (CAN-SPAM), finish onboarding, build a
+   signup form, and enable config.json emailCapture with the ESP endpoint.
+   Analytics: GoatCounter live (funeralcosts.goatcounter.com); read the
+   dashboard in the weekly review for pageviews.
 6. Redeploy after content changes: `bash software/site/deploy.sh` (lint gate
    + link check built in).
