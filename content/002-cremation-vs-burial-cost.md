@@ -83,6 +83,7 @@ difference in what each option gives your family.
 - [Pre-planning checklist](004-funeral-preplanning-checklist.md)
 - [How to pay for a funeral](018-how-to-pay-for-a-funeral.md)
 - [Funeral vs memorial service: what's the difference?](029-funeral-vs-memorial-service.md)
+- [Funeral cost estimator: your state's 2026 average](funeral-cost-estimator.html)
 
 ---
 

@@ -24,6 +24,10 @@ Funeral Directors Association (NFDA) General Price List Study:
 These are medians, not averages. Half of families pay less, half pay more.
 Prices vary a lot by region, funeral home, and the choices you make.
 
+Want the number for your state? Our free [funeral cost
+estimator](funeral-cost-estimator.html) shows the 2026 state average for
+burial, cremation, and direct cremation, with sources and dates.
+
 ## What makes up the price
 
 A funeral bill has two parts.
@@ -126,6 +130,7 @@ hide different packages. See our [FTC Funeral Rule guide](003-ftc-funeral-rule-p
 - [Cremation vs burial cost compared](002-cremation-vs-burial-cost.md)
 - [Direct cremation explained](007-direct-cremation-explained.md)
 - [Your rights under the FTC Funeral Rule](003-ftc-funeral-rule-prices.md)
+- [Funeral cost estimator: your state's 2026 average](funeral-cost-estimator.html)
 
 ---
 

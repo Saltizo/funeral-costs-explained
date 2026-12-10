@@ -617,6 +617,7 @@ ${body}
         licensed professional for your situation.</p>
         <nav class="footer-nav" aria-label="Footer">
           <a href="index.html">All guides</a>
+          <a href="funeral-cost-estimator.html">Cost estimator</a>
           <a href="sitemap.xml">Sitemap</a>
           <a href="feed.xml">RSS feed</a>
         </nav>
@@ -776,8 +777,8 @@ ${leftovers.map(renderCard).join("\n")}
       <section class="topic" id="tools">
         <h2>Free tool</h2>
         <ul class="card-list">
-          <li class="card">
-            <a href="funeral-cost-estimator.html"><span class="card-title">Funeral cost estimator</span><span class="card-desc">Pick your state and disposition type to see the 2026 state average cost, with sources and dates.</span></a>
+          <li class="card tool-card">
+            <a href="funeral-cost-estimator.html"><span class="card-title">Funeral cost estimator</span><span class="card-desc">See the 2026 average cost for your state, by disposition type. Free, no signup.</span></a>
           </li>
         </ul>
       </section>

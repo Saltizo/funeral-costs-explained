@@ -191,6 +191,21 @@ main,
 
 .card a:hover { color: var(--accent); }
 
+/* Highlighted card for free tools (estimator) on the home page. */
+.tool-card {
+  border-left: 4px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.tool-card .card-title::after {
+  content: " Free tool";
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
 .card-title {
   display: block;
   font-weight: 600;
