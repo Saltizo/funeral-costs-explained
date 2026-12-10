@@ -145,7 +145,7 @@ There is no single right answer. These questions help:
    and key attendees can gather.
 5. Get cost estimates from at least two providers (the Funeral Rule
    requires itemized price lists; see our
-   [FTC Funeral Rule guide](011-ftc-funeral-rule-prices.md)).
+   [FTC Funeral Rule guide](003-ftc-funeral-rule-prices.md)).
 6. Book the venue and officiant early if the memorial is months out.
 
 ## Frequently asked questions
