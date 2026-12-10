@@ -87,7 +87,8 @@ Not included:
 
 It fits when cost is the priority, when the family wants a private
 farewell, or when they would rather hold a memorial later with the ashes
-present.
+present. For how memorial services differ from funerals, see
+[funeral vs memorial service](029-funeral-vs-memorial-service.md).
 
 It may not fit when the family needs a viewing to begin grieving, when a
 faith tradition expects the body present at a service soon after death,

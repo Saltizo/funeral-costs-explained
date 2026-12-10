@@ -274,7 +274,7 @@ const TOPICS = [
     id: "planning",
     label: "Planning ahead",
     short: "Planning",
-    slugs: ["funeral-preplanning-checklist"],
+    slugs: ["funeral-preplanning-checklist", "funeral-vs-memorial-service"],
   },
   {
     id: "paying",
