@@ -42,6 +42,7 @@
 - [x] Account setup (agent-driven, xensiv@gmail.com, via authenticated Camoufox session): **MailerLite** ESP created (onboarding blocked on owner physical address for CAN-SPAM); **Gumroad** storefront created + email confirmed (payout method still owner-gated); **GoatCounter** analytics created + email verified, tracking script wired into build.js and live on all pages. Unique passwords stored in gitignored .secrets/accounts.txt. Full status in handoff/HUMAN.md
 - [x] SECURITY INCIDENT handled (2026-12-09): a deploy-script bug committed .secrets/accounts.txt to the public gh-pages branch (commit 034776f). Root cause fixed in deploy.sh (restores .gitignore on the orphan branch + refuses to publish any staged .secrets path). All three leaked passwords rotated to new unique values (confirmed changed on each service). Clean gh-pages redeployed (c93bfdc); old commit orphaned from the branch. Owner still needs a GitHub Support ticket to purge the orphaned commit from GitHub's network (defense-in-depth; passwords already dead). Details in handoff/HUMAN.md
 - [x] First product artifact: reusable markdown-to-PDF generator (software/products/make_product_pdf.py, reportlab + DejaVuSerif, site palette) + 4-page printable Funeral Pre-Planning Checklist PDF. Visually QA'd page by page (fixed continuation-line parsing bug and orphaned headings). Gumroad upload still owner-gated on payout + price
+- [x] FAQPage schema: visible "Frequently asked questions" section (5 Q&As, figures consistent with the article) added to the cost pillar; build.js auto-emits matching FAQPage JSON-LD only on pages with the section. Live-verified
 
 ## Channels
 
@@ -67,8 +68,10 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    Payment cluster opened with 018; candidate follow-ups: "indigent
    burial by state" detail page, "funeral payment plans vs loans".
    002 internal-link gap closed 2026-12-09 (related-guides section).
-3. SEO: JSON-LD Article + WebSite shipped; related-links section now
-   automatic. Remaining: FAQPage schema on Q&A-style pages.
+3. SEO: JSON-LD Article + WebSite + FAQPage shipped. build.js auto-extracts
+   FAQPage JSON-LD from any article carrying a visible "Frequently asked
+   questions" section, so schema always matches content (001 ships 5).
+   Extend FAQ sections to other pages only where search demand justifies.
 4. Google Search Console: DONE 2026-12-09 (property verified, HTML tag).
    Next: read impressions/clicks from the authenticated session in the
    weekly review; expect empty data for the first 1-3 days.
