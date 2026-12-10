@@ -184,6 +184,17 @@ function renderMarkdown(md, linkRewrites) {
       continue;
     }
 
+    // blockquote (styled as a callout in article bodies)
+    if (/^\s*>\s?/.test(line)) {
+      const parts = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        parts.push(lines[i].replace(/^\s*>\s?/, ""));
+        i++;
+      }
+      out.push(`<blockquote><p>${inline(parts.join(" ").trim())}</p></blockquote>`);
+      continue;
+    }
+
     // lists (unordered or ordered), with wrapped continuation lines
     if (/^(-|\d+\.)\s+/.test(line)) {
       const ordered = /^\d+\.\s/.test(line);
@@ -227,6 +238,7 @@ function renderMarkdown(md, linkRewrites) {
       !/^\s*\|/.test(lines[i]) &&
       !/^#{1,6}\s/.test(lines[i]) &&
       !/^---\s*$/.test(lines[i]) &&
+      !/^\s*>/.test(lines[i]) &&
       !/^-\s+/.test(lines[i]) &&
       !/^\d+\.\s+/.test(lines[i])
     ) {
@@ -553,7 +565,7 @@ function headerNav() {
     .map((t) => `<a href="index.html#${t.id}">${escAttr(t.short)}</a>`)
     .join("");
   return `${links}
-        <a href="funeral-cost-estimator.html">Estimator</a>
+        <a class="nav-cta" href="funeral-cost-estimator.html">Estimator</a>
         <a href="index.html">All guides</a>`;
 }
 
@@ -773,6 +785,7 @@ ${leftovers.map(renderCard).join("\n")}
   const bodyHtml = `      <section class="hero">
         <h1>${esc(CONFIG.title)}</h1>
         <p class="tagline">${esc(CONFIG.tagline || "")}</p>
+        <a class="hero-cta" href="funeral-cost-estimator.html">Estimate what a funeral costs in your state</a>
       </section>
       <section class="topic" id="tools">
         <h2>Free tool</h2>

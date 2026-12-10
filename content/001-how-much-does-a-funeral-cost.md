@@ -24,9 +24,9 @@ Funeral Directors Association (NFDA) General Price List Study:
 These are medians, not averages. Half of families pay less, half pay more.
 Prices vary a lot by region, funeral home, and the choices you make.
 
-Want the number for your state? Our free [funeral cost
-estimator](funeral-cost-estimator.html) shows the 2026 state average for
-burial, cremation, and direct cremation, with sources and dates.
+> **Want the number for your state?** The free [funeral cost estimator](funeral-cost-estimator.html)
+> shows the 2026 state average for burial, cremation, and direct
+> cremation, with sources and dates. No signup.
 
 ## What makes up the price
 
