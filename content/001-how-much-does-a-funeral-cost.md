@@ -79,6 +79,46 @@ Funeral costs do not usually drop if you wait. Prices vary more between
 providers than over time. If cost is the main concern, comparing providers
 matters more than timing.
 
+## Frequently asked questions
+
+### How much does a funeral cost on average?
+
+The NFDA's most recent national price study puts the median for a funeral
+with viewing and burial at about $8,300, and the median for a funeral with
+cremation at about $6,280. These are medians, not averages, and they do not
+include cemetery costs such as the plot and headstone. Your local prices
+will differ.
+
+### What is the cheapest way to handle a death?
+
+Direct cremation, at a national median of about $2,645, is usually the
+lowest-cost option. It skips the viewing, the ceremony, and embalming.
+Direct burial without a public service is the comparable low-cost choice
+where families prefer burial. See our [direct cremation guide](007-direct-cremation-explained.md).
+
+### Do I have to pay for embalming?
+
+Usually no. No state law requires embalming for every death, and the FTC
+Funeral Rule requires funeral homes to tell you that embalming is not
+generally required by law. Some states do require embalming or
+refrigeration in certain cases, such as a public viewing after a delay.
+Ask the funeral home to state any requirement in writing.
+
+### Can I pay for a funeral over time?
+
+Many funeral homes offer installment plans, and a prepaid plan or an
+existing life insurance policy can cover part of the cost. Social Security
+can pay a one-time $255 death benefit to a qualifying spouse or child.
+Our [payment options guide](018-how-to-pay-for-a-funeral.md) lists the
+sources we found, including help for families who cannot cover the cost.
+
+### How do I know I am not being overcharged?
+
+Ask any funeral home for the General Price List in writing. Federal law
+gives you that right, and the list shows the price of every item and
+service. Compare at least two providers line by line, because totals can
+hide different packages. See our [FTC Funeral Rule guide](003-ftc-funeral-rule-prices.md).
+
 ## Related guides
 
 - [Funeral costs by state in 2026](009-funeral-cost-by-state.md)

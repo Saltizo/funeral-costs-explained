@@ -65,6 +65,46 @@ function inline(s) {
   return s;
 }
 
+// Plain text from an HTML fragment: drops tags, keeps wording, decodes the
+// entities the markdown renderer can emit. Used for FAQPage schema text,
+// which must be plain strings.
+function htmlToText(html) {
+  return html
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/<\/(p|h[1-6]|li)>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Pull Q&A pairs out of a rendered article body. A section whose h2 reads
+// "Frequently asked questions" (or "FAQ") contributes one pair per h3:
+// question = h3 text, answer = the paragraphs until the next heading.
+// Returns [] when the article has no FAQ section, so pages without one
+// emit no FAQPage schema (Google requires schema to match visible content).
+function extractFaq(bodyHtml) {
+  const section = bodyHtml.match(
+    /<h2[^>]*>\s*(?:Frequently asked questions|FAQ)\s*<\/h2>([\s\S]*?)(?=<h2|$)/i
+  );
+  if (!section) return [];
+  const chunks = section[1].split(/<h3[^>]*>/i).slice(1);
+  const pairs = [];
+  for (const chunk of chunks) {
+    const close = chunk.search(/<\/h3>/i);
+    if (close < 0) continue;
+    const question = htmlToText(chunk.slice(0, close));
+    const answer = htmlToText(chunk.slice(close));
+    if (question && answer) pairs.push([question, answer]);
+  }
+  return pairs;
+}
+
 // Auto-link bare domains and domain+paths (e.g. "cfb.ca.gov",
 // "va.gov/burials-memorials/eligibility") so source citations are
 // clickable without needing markdown link syntax in front-matter.
@@ -516,7 +556,24 @@ ${sources}${
       url: CONFIG.url || undefined,
     },
   };
-  const jsonLd = `\n    <script type="application/ld+json">${JSON.stringify(articleLd).replace(/</g, "\\u003c")}</script>`;
+  const ldScript = (obj) =>
+    `\n    <script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
+  // FAQPage schema only on pages that actually show the Q&A block, so the
+  // structured data always matches visible content.
+  const faq = extractFaq(bodyHtmlRaw);
+  const jsonLd =
+    ldScript(articleLd) +
+    (faq.length
+      ? ldScript({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.map(([name, text]) => ({
+            "@type": "Question",
+            name,
+            acceptedAnswer: { "@type": "Answer", text },
+          })),
+        })
+      : "");
   return shell({
     title: `${meta.title} | ${CONFIG.title}`,
     description,
