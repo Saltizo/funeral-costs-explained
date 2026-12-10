@@ -378,10 +378,26 @@ function estimatorPage(costs) {
       <style>
         .estimator { max-width: 40rem; margin: 0 auto; padding: 0 1rem 2rem; }
         .estimator label { display: block; margin: 0.9rem 0 0.3rem; font-weight: 600; }
-        .estimator select, .estimator input { font: inherit; }
-        .est-out { margin-top: 1.4rem; padding: 1rem; border: 1px solid #e5e1da; background: #faf9f7; }
-        .est-total { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.4rem; }
-        .est-note { color: #6b675f; font-size: 0.95rem; }
+        .estimator select {
+          width: 100%;
+          font: inherit;
+          background: var(--card);
+          color: var(--fg);
+          border: 1px solid var(--border);
+          border-radius: 6px;
+          padding: 0.5rem 0.6rem;
+        }
+        .estimator input[type="checkbox"] { accent-color: var(--accent); }
+        .est-out {
+          margin-top: 1.4rem;
+          padding: 1rem 1.1rem;
+          border: 1px solid var(--border);
+          background: var(--card);
+          border-radius: 8px;
+        }
+        .est-out p { margin: 0; }
+        .est-total { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.4rem; color: var(--accent); }
+        .est-note { color: var(--muted); font-size: 0.95rem; }
       </style>
       <div class="estimator">
         <label for="est-state">State</label>
