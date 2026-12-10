@@ -13,16 +13,16 @@ ready to paste once the account exists. Owner approves final price.
 
 ## Product
 
-- **Name:** Funeral Pre-Planning Checklist (Fillable PDF)
+- **Name:** Funeral Pre-Planning Checklist (Printable PDF)
 - **Suggested price:** $9 (AGENTS.md range $5-19; owner sets final)
-- **Format:** PDF, printable, with fillable fields; flat print version
-  included
+- **Format:** PDF, printable flat version with checkboxes and blanks to
+  fill in by hand (fillable digital-field version is a planned upgrade)
 - **Category:** Writing & Publishing / Templates (Gumroad taxonomy:
   confirm at upload)
 
 ## One-liner
 
-A fillable checklist that walks you through funeral decisions in the
+A printable checklist that walks you through funeral decisions in the
 order that works: disposition, service, funding, and paperwork, so your
 family never has to guess what you wanted.
 

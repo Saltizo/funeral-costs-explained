@@ -68,7 +68,7 @@ def main(out_path):
 
     # footer note
     foot = font(BODY, 24)
-    d.text((96, H - 96), "Fillable worksheet, printable PDF",
+    d.text((96, H - 96), "Printable worksheet with checkboxes",
            font=foot, fill=MUTED)
 
     # bottom border rule
