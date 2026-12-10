@@ -21,6 +21,9 @@ What the agent already did (no owner action needed for these):
   service). The new passwords are in `.secrets/accounts.txt`; the old ones are dead.
 - Redeployed a clean `gh-pages` commit (`c93bfdc`). The old commit `034776f` is now
   orphaned from the branch tip.
+- Follow-up 2026-12-09: the rotated Gumroad password in `.secrets/accounts.txt` no
+  longer authenticates (owner's account now logs in via Google OAuth). Treat that
+  vault entry as dead; the leaked value remains rotated/invalid either way.
 
 What the owner must do:
 
@@ -57,9 +60,13 @@ should review this file and may want to move credentials into a password manager
   step requires a real physical mailing address for CAN-SPAM compliance; the agent did
   not invent one. See the owner action below.
 - [x] **Gumroad** (digital-product storefront, free plan): account created and email
-  confirmed. Product listings can be drafted. **BLOCKER for first sale:** no payout
-  method connected (needs owner bank/PayPal + identity), so products cannot be published
-  yet. See the owner action below.
+  confirmed. Owner connected a payout method 2026-12-09 (Canadian bank account, CAD
+  payouts, $100 threshold). **RESOLVED:** product 001 published live at CAD$9,
+  https://xensiv.gumroad.com/l/funeral-preplanning-checklist (name, description,
+  cover, thumbnail, PDF all verified on the live page). Note: the Gumroad password
+  in `.secrets/accounts.txt` no longer works (login now goes through the owner's
+  Google OAuth connection, which persists in the Camoufox profile); the vault entry
+  is stale but harmless.
 - [x] **GoatCounter** (analytics, free): account created, email verified, script live.
   No owner action needed.
 
@@ -68,9 +75,13 @@ should review this file and may want to move credentials into a password manager
 - [ ] **MailerLite physical address**: provide a real mailing address so the agent can
   finish MailerLite onboarding (required for CAN-SPAM-compliant sending). Until then the
   ESP account exists but cannot send.
-- [ ] **Payment rails + Gumroad payout**: connect a payout method in Gumroad
-  (Settings → Payments) and/or set up Stripe/PayPal/Ko-fi. Identity verification required;
-  agent cannot do this. Blocks the first sale and product publishing.
+- [x] **Payment rails + Gumroad payout**: RESOLVED 2026-12-09. Owner connected a
+  Canadian bank account payout in Gumroad (Settings → Payments; payouts in CAD,
+  $100 minimum threshold). First sale can now happen; product 001 is live.
+- [ ] (Optional) **Clean up the stale Gumroad password entry** in
+  `.secrets/accounts.txt`: the password there predates the owner's account changes
+  and no longer authenticates. Deleting the line prevents future confusion. The
+  account itself is secure via Google OAuth.
 - [ ] Domain (~$10/yr): deferred by policy until traffic validates niche; launch on free subdomain
 - [ ] Affiliate program signups requiring identity/age
 - [ ] Entity formation & taxes (sole proprietor to start; LLC from revenue)

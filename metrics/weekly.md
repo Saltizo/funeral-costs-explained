@@ -51,6 +51,7 @@
 - [x] Article 024 "Can You Get a Funeral Loan with Bad Credit?" (shipped 2026-12-09): demand-verified ("funeral loans bad credit" autocomplete). Cost-ranked options with CFPB 2014 rollover stat; cross-linked from 018 and 023. Site now 24 articles / 25 pages
 - [x] Article 025 "Funeral insurance vs prepaid plans vs life insurance" (shipped 2026-12-09): product comparison sourced from NY DFS consumer guidance (graded death benefit, $25k max, free look) and FCA pre-planning advice (trust protections, NY 100% trust rule, Medicaid angle, POD alternative). Cross-linked from 018. Site now 25 articles / 26 pages
 - [x] Free tool shipped 2026-12-09: funeral cost estimator page (funeral-cost-estimator.html). 50-state averages parsed from article 009's table at build time so tool and table cannot drift. Browser-verified: state select, three disposition types, plot add-on, plot disabled for cremation, totals match 009 (TX $7,200 / +$3,400 plot / $1,700 direct cremation). In nav, index, sitemap; linked from 009. Site now 27 pages
+- [x] FIRST PRODUCT LIVE 2026-12-09: Gumroad payout connected by owner (CAD bank account, $100 threshold), then agent published product 001 via the authenticated session: https://xensiv.gumroad.com/l/funeral-preplanning-checklist at CAD$9 (owner approved $9). Name, description, cover, thumbnail, PDF verified on the live page. Revenue gate cleared: the only remaining blocker to first dollar is traffic/outreach. Note: Gumroad vault password stale (account now on Google OAuth); cleanup listed in handoff/HUMAN.md
 
 ## Channels
 

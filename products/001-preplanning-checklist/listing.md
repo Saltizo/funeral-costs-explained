@@ -1,24 +1,26 @@
 ---
-title: "Gumroad listing draft: Funeral Pre-Planning Checklist"
-type: listing-draft
-status: draft
+title: "Gumroad listing: Funeral Pre-Planning Checklist"
+type: listing
+status: published
 owner: agent-lane-a
 date: 2026-12-09
+published: 2026-12-09
+permalink: https://xensiv.gumroad.com/l/funeral-preplanning-checklist
 ---
 
-# Gumroad Listing Draft
+# Gumroad Listing (LIVE)
 
-Storefront account is owner-gated (AGENTS.md §4). Everything below is
-ready to paste once the account exists. Owner approves final price.
+Published 2026-12-09 at **CAD$9** (owner approved $9; Gumroad defaulted to CAD to
+match the owner's payout currency). Live page verified: name, description, cover,
+square thumbnail, and the 63.8 KB PDF all render. Product edits live at
+`gumroad.com/products/htyeks/edit`; login goes through the owner's Google OAuth.
 
 ## Product
 
 - **Name:** Funeral Pre-Planning Checklist (Printable PDF)
-- **Suggested price:** $9 (AGENTS.md range $5-19; owner sets final)
+- **Price:** CAD$9 (AGENTS.md range $5-19; owner approved $9 on 2026-12-09)
 - **Format:** PDF, printable flat version with checkboxes and blanks to
   fill in by hand (fillable digital-field version is a planned upgrade)
-- **Category:** Writing & Publishing / Templates (Gumroad taxonomy:
-  confirm at upload)
 
 ## One-liner
 
@@ -80,10 +82,13 @@ Cover image `cover.png` (1280x768) generated with
 ## Before publishing
 
 - [x] Gumroad account exists (created 2026-12-09, email confirmed);
-      payout method still owner-gated (§4 KYC)
-- [ ] Owner approves price
+      payout method connected by owner 2026-12-09 (CAD bank account)
+- [x] Owner approves price: $9 (2026-12-09)
 - [x] Convert checklist.md → PDF: done 2026-12-09, artifact at
       `preplanning-checklist.pdf` in this directory (flat print version;
       true AcroForm fillable fields are a possible later upgrade)
-- [ ] Upload cover + PDF, paste listing, set price
-- [ ] Add product link to site footer once live
+- [x] Upload cover + PDF, paste listing, set price: done 2026-12-09
+      (permalink funeral-preplanning-checklist; square thumbnail generated
+      from cover.png, 1280x1280, edge-color padded)
+- [x] Live page verified: https://xensiv.gumroad.com/l/funeral-preplanning-checklist
+- [ ] Add product link to site footer once traffic justifies it
