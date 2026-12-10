@@ -69,6 +69,10 @@ should review this file and may want to move credentials into a password manager
   is stale but harmless.
 - [x] **GoatCounter** (analytics, free): account created, email verified, script live.
   No owner action needed.
+- [x] **GitHub repo `Saltizo/saltizo.github.io`** (created by agent 2026-12-09, public,
+  free): serves only the IndexNow key file at the host root so search engines can
+  verify domain ownership for pings. No site content, no code, nothing sensitive.
+  Safe to delete if unwanted (pings would then rely on the project-path key only).
 
 ## Owner actions still required
 
@@ -82,6 +86,11 @@ should review this file and may want to move credentials into a password manager
   `.secrets/accounts.txt`: the password there predates the owner's account changes
   and no longer authenticates. Deleting the line prevents future confusion. The
   account itself is secure via Google OAuth.
+- [ ] (Optional) **Bing Webmaster Tools**: sign in at bing.com/webmasters with a
+  Microsoft account (sign-up needs a real name + date of birth, so this is owner-gated).
+  Then the agent can submit the sitemap there too. Not blocking: IndexNow pings
+  (wired into deploy.sh 2026-12-09) already cover Bing's index, which also powers
+  DuckDuckGo and Ecosia.
 - [ ] Domain (~$10/yr): deferred by policy until traffic validates niche; launch on free subdomain
 - [ ] Affiliate program signups requiring identity/age
 - [ ] Entity formation & taxes (sole proprietor to start; LLC from revenue)
