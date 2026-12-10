@@ -48,6 +48,7 @@
 - [x] Product listing honesty fix 2026-12-09: name/cover now say "Printable PDF" (flat version with checkboxes and write-in blanks); fillable digital-field version explicitly marked as a planned upgrade, matching what the generator ships
 - [x] Product cover artifact: cover.png (1280x768, site palette) via software/products/make_cover.py. Product bundle (PDF + cover + listing copy) is now upload-ready; only owner payout + price gate remain
 - [x] Article 023 "What to Do If You Cannot Afford a Funeral" (shipped 2026-12-09): decision-first crisis guide built from searxng autocomplete demand ("no money to pay for funeral costs" cluster). Statute-level citations verified for CA (W&I 17009, H&S 7104), TX (HS ch. 694), IL (55 ILCS 5/5-27), NYC HRA; cross-linked from 018. Site now 23 articles / 24 pages
+- [x] Article 024 "Can You Get a Funeral Loan with Bad Credit?" (shipped 2026-12-09): demand-verified ("funeral loans bad credit" autocomplete). Cost-ranked options with CFPB 2014 rollover stat; cross-linked from 018 and 023. Site now 24 articles / 25 pages
 
 ## Channels
 
