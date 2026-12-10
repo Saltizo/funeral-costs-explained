@@ -43,6 +43,8 @@
 - [x] SECURITY INCIDENT handled (2026-12-09): a deploy-script bug committed .secrets/accounts.txt to the public gh-pages branch (commit 034776f). Root cause fixed in deploy.sh (restores .gitignore on the orphan branch + refuses to publish any staged .secrets path). All three leaked passwords rotated to new unique values (confirmed changed on each service). Clean gh-pages redeployed (c93bfdc); old commit orphaned from the branch. Owner still needs a GitHub Support ticket to purge the orphaned commit from GitHub's network (defense-in-depth; passwords already dead). Details in handoff/HUMAN.md
 - [x] First product artifact: reusable markdown-to-PDF generator (software/products/make_product_pdf.py, reportlab + DejaVuSerif, site palette) + 4-page printable Funeral Pre-Planning Checklist PDF. Visually QA'd page by page (fixed continuation-line parsing bug and orphaned headings). Gumroad upload still owner-gated on payout + price
 - [x] FAQPage schema: visible "Frequently asked questions" section (5 Q&As, figures consistent with the article) added to the cost pillar; build.js auto-emits matching FAQPage JSON-LD only on pages with the section. Live-verified
+- [x] Search Console sitemap submitted (sitemap.xml, confirmed via success banner in the authenticated session). Baseline as of 2026-12-09: GSC still "Processing data", expected empty for 1-3 days
+- [x] Product cover artifact: cover.png (1280x768, site palette) via software/products/make_cover.py. Product bundle (PDF + cover + listing copy) is now upload-ready; only owner payout + price gate remain
 
 ## Channels
 
@@ -72,9 +74,10 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    FAQPage JSON-LD from any article carrying a visible "Frequently asked
    questions" section, so schema always matches content (001 ships 5).
    Extend FAQ sections to other pages only where search demand justifies.
-4. Google Search Console: DONE 2026-12-09 (property verified, HTML tag).
-   Next: read impressions/clicks from the authenticated session in the
-   weekly review; expect empty data for the first 1-3 days.
+4. Google Search Console: DONE 2026-12-09 (property verified, HTML tag,
+   sitemap.xml submitted). Next: read impressions/clicks and the Pages
+   index report from the authenticated session in the weekly review;
+   expect empty or partial data for the first 1-3 days.
 5. Email capture: MailerLite account created 2026-12-09. Once the owner
    supplies a physical address (CAN-SPAM), finish onboarding, build a
    signup form, and enable config.json emailCapture with the ESP endpoint.

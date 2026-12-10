@@ -74,6 +74,8 @@ Calm, plain typography matching the site aesthetic (warm neutral
 background, muted green accent, serif body). No morbid imagery.
 Generated 2026-12-09 with `software/products/make_product_pdf.py`
 (reusable markdown-to-PDF generator, reportlab + DejaVuSerif).
+Cover image `cover.png` (1280x768) generated with
+`software/products/make_cover.py`, same palette.
 
 ## Before publishing
 
