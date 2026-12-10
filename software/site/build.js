@@ -280,7 +280,8 @@ const TOPICS = [
     id: "paying",
     label: "Benefits and paying",
     short: "Paying",
-    slugs: ["veteran-funeral-benefits", "how-to-pay-for-a-funeral"],
+    slugs: ["veteran-funeral-benefits", "how-to-pay-for-a-funeral",
+            "cannot-afford-a-funeral"],
   },
   {
     id: "rights",

@@ -159,7 +159,9 @@ will work with funds raised this way.
 8. Whatever you choose, get every price and promise in writing.
 
 There is no shame in using these programs. They exist because this
-happens to many families every week.
+happens to many families every week. If money is what is stopping you
+right now, see [What to do if you cannot afford a funeral](023-cannot-afford-a-funeral.md)
+for the first three phone calls to make.
 
 *This is general information, not legal, medical, or financial advice.
 Consult a licensed professional for your situation.*
