@@ -45,6 +45,7 @@
 - [x] FAQPage schema: visible "Frequently asked questions" section (5 Q&As, figures consistent with the article) added to the cost pillar; build.js auto-emits matching FAQPage JSON-LD only on pages with the section. Live-verified
 - [x] Search Console sitemap submitted (sitemap.xml, confirmed via success banner in the authenticated session). Baseline as of 2026-12-09: GSC still "Processing data", expected empty for 1-3 days
 - [x] Product cover artifact: cover.png (1280x768, site palette) via software/products/make_cover.py. Product bundle (PDF + cover + listing copy) is now upload-ready; only owner payout + price gate remain
+- [x] Article 023 "What to Do If You Cannot Afford a Funeral" (shipped 2026-12-09): decision-first crisis guide built from searxng autocomplete demand ("no money to pay for funeral costs" cluster). Statute-level citations verified for CA (W&I 17009, H&S 7104), TX (HS ch. 694), IL (55 ILCS 5/5-27), NYC HRA; cross-linked from 018. Site now 23 articles / 24 pages
 
 ## Channels
 
@@ -67,9 +68,11 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    (TX, FL, OH, CA, NY, GA, IL, PA, NC, MI, TN, WA) + 50-state hub.
    Remaining 38 states: pick by search demand once Search Console data
    arrives, not by coverage for its own sake.
-   Payment cluster opened with 018; candidate follow-ups: "indigent
-   burial by state" detail page, "funeral payment plans vs loans".
-   002 internal-link gap closed 2026-12-09 (related-guides section).
+   Payment cluster: 018 (options menu) + 023 (crisis-first guide,
+   shipped 2026-12-09). Candidate follow-ups from searxng autocomplete:
+   "funeral loans bad credit", "free burial for veterans", "green
+   burial cost vs cremation". 002 internal-link gap closed 2026-12-09
+   (related-guides section).
 3. SEO: JSON-LD Article + WebSite + FAQPage shipped. build.js auto-extracts
    FAQPage JSON-LD from any article carrying a visible "Frequently asked
    questions" section, so schema always matches content (001 ships 5).
