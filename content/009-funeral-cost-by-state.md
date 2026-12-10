@@ -22,6 +22,9 @@ This page compares all 50 states: what a funeral with viewing and burial
 costs, what cremation with a service costs, what direct cremation costs,
 what a cemetery plot costs, and how common cremation is in each state.
 
+Want just your state's number in a few seconds? Use the
+[funeral cost estimator](funeral-cost-estimator.html).
+
 ## The 50-state table
 
 All figures are state averages from the 2026 National Funeral Cost Index,

@@ -312,6 +312,140 @@ function topicFor(slug) {
   return { id: "more", label: "More guides", short: "", nav: false };
 }
 
+// ---------- funeral cost estimator (free tool page) ----------
+
+// Parses the 50-state table out of content/009 so the tool and the
+// article can never drift apart. The table lives in one place.
+function parseStateCosts() {
+  const file = path.join(CONTENT_DIR, "009-funeral-cost-by-state.md");
+  let raw = "";
+  try {
+    raw = fs.readFileSync(file, "utf8");
+  } catch (e) {
+    return [];
+  }
+  const rows = [];
+  const num = (s) => Number(String(s).replace(/[^0-9.]/g, ""));
+  let inTable = false;
+  for (const line of raw.split("\n")) {
+    if (/^\|\s*State\s*\|/.test(line)) {
+      inTable = true;
+      continue;
+    }
+    if (!inTable) continue;
+    if (/^\|[\s-|]+\|\s*$/.test(line)) continue;
+    if (/^\|/.test(line)) {
+      const cells = line.split("|").slice(1, -1).map((c) => c.trim());
+      if (cells.length >= 6) {
+        rows.push({
+          state: cells[0],
+          burial: num(cells[1]),
+          cremService: num(cells[2]),
+          directCrem: num(cells[3]),
+          plot: num(cells[4]),
+        });
+      }
+    } else if (line.trim() !== "") {
+      inTable = false;
+    }
+  }
+  return rows;
+}
+
+function estimatorPage(costs) {
+  const dataJson = JSON.stringify(costs).replace(/</g, "\\u003c");
+  const options = costs
+    .map((c) => `        <option value="${escAttr(c.state)}">${esc(c.state)}</option>`)
+    .join("\n");
+  const body = `      <section class="hero">
+        <h1>Funeral Cost Estimator</h1>
+        <p class="tagline">Pick your state and the type of disposition to see the 2026 state average cost.</p>
+      </section>
+      <style>
+        .estimator { max-width: 40rem; margin: 0 auto; padding: 0 1rem 2rem; }
+        .estimator label { display: block; margin: 0.9rem 0 0.3rem; font-weight: 600; }
+        .estimator select, .estimator input { font: inherit; }
+        .est-out { margin-top: 1.4rem; padding: 1rem; border: 1px solid #e5e1da; background: #faf9f7; }
+        .est-total { font-size: 1.6rem; font-weight: 700; margin: 0 0 0.4rem; }
+        .est-note { color: #6b675f; font-size: 0.95rem; }
+      </style>
+      <div class="estimator">
+        <label for="est-state">State</label>
+        <select id="est-state">
+${options}
+        </select>
+        <label for="est-method">Type of disposition</label>
+        <select id="est-method">
+          <option value="burial">Funeral with viewing and burial</option>
+          <option value="cremService">Cremation with service</option>
+          <option value="directCrem">Direct cremation</option>
+        </select>
+        <label for="est-plot"><input type="checkbox" id="est-plot"> Add a cemetery plot (burial only)</label>
+        <div class="est-out" id="est-out" aria-live="polite"></div>
+        <p class="est-note">These are state averages from the 2026 National Funeral Cost
+        Index, published by Kiplinger on October 30, 2026. Averages are not quotes:
+        local prices vary, and the funeral home you choose is often the single
+        biggest factor in what you pay. Ask two or three funeral homes for itemized
+        General Price Lists before you decide. See our
+        <a href="funeral-cost-by-state.html">50-state comparison</a> for the full
+        table and sources.</p>
+      </div>
+      <script>
+        (function () {
+          var COSTS = ${dataJson};
+          var stateSel = document.getElementById("est-state");
+          var methodSel = document.getElementById("est-method");
+          var plotCb = document.getElementById("est-plot");
+          var out = document.getElementById("est-out");
+          var LABELS = {
+            burial: "funeral with viewing and burial",
+            cremService: "cremation with service",
+            directCrem: "direct cremation"
+          };
+          function money(n) { return "$" + n.toLocaleString("en-US"); }
+          function render() {
+            var state = stateSel.value;
+            var row = null;
+            for (var i = 0; i < COSTS.length; i++) {
+              if (COSTS[i].state === state) { row = COSTS[i]; break; }
+            }
+            if (!row) { out.innerHTML = ""; return; }
+            var method = methodSel.value;
+            var plotOn = method === "burial" && plotCb.checked;
+            plotCb.disabled = method !== "burial";
+            var total = row[method] + (plotOn ? row.plot : 0);
+            var html = '<p class="est-total">' + money(total) + "</p>";
+            html += "<p>" + escText(state) + " state average for a " + LABELS[method] + ".";
+            if (plotOn) html += " Includes a " + money(row.plot) + " cemetery plot.";
+            html += "</p>";
+            out.innerHTML = html;
+          }
+          function escText(s) {
+            var d = document.createElement("span");
+            d.textContent = s;
+            return d.innerHTML;
+          }
+          stateSel.addEventListener("change", render);
+          methodSel.addEventListener("change", render);
+          plotCb.addEventListener("change", render);
+          render();
+        })();
+      </script>`;
+  return shell({
+    title: "Funeral Cost Estimator by State (2026)",
+    description:
+      "See the 2026 state average cost of a funeral with burial, cremation with service, or direct cremation, plus cemetery plot costs, for every U.S. state.",
+    keywords: [
+      "funeral cost calculator",
+      "average funeral costs by state",
+      "estimated cost of funeral",
+      "funeral costs by state calculator",
+    ],
+    body,
+    canonical: CONFIG.url ? `${CONFIG.url}/funeral-cost-estimator.html` : undefined,
+  });
+}
+
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",
@@ -416,7 +550,9 @@ function headerNav() {
   const links = TOPICS.filter((t) => t.nav !== false && t.short)
     .map((t) => `<a href="index.html#${t.id}">${escAttr(t.short)}</a>`)
     .join("");
-  return `${links}\n        <a href="index.html">All guides</a>`;
+  return `${links}
+        <a href="funeral-cost-estimator.html">Estimator</a>
+        <a href="index.html">All guides</a>`;
 }
 
 // ---------- page templates ----------
@@ -635,6 +771,14 @@ ${leftovers.map(renderCard).join("\n")}
         <h1>${esc(CONFIG.title)}</h1>
         <p class="tagline">${esc(CONFIG.tagline || "")}</p>
       </section>
+      <section class="topic" id="tools">
+        <h2>Free tool</h2>
+        <ul class="card-list">
+          <li class="card">
+            <a href="funeral-cost-estimator.html"><span class="card-title">Funeral cost estimator</span><span class="card-desc">Pick your state and disposition type to see the 2026 state average cost, with sources and dates.</span></a>
+          </li>
+        </ul>
+      </section>
 ${sections}
 ${moreSection}
       <section class="about">
@@ -722,6 +866,13 @@ function build() {
   for (const article of ordered) {
     fs.writeFileSync(path.join(SITE_DIR, `${article.slug}.html`), articlePage(article));
   }
+  const costs = parseStateCosts();
+  if (costs.length) {
+    fs.writeFileSync(
+      path.join(SITE_DIR, "funeral-cost-estimator.html"),
+      estimatorPage(costs)
+    );
+  }
   fs.writeFileSync(path.join(SITE_DIR, "index.html"), homePage(ordered));
   fs.writeFileSync(path.join(SITE_DIR, "404.html"), notFoundPage());
   fs.copyFileSync(path.join(__dirname, "style.css"), path.join(SITE_DIR, "style.css"));
@@ -770,6 +921,7 @@ ${feedItems}
     const today = new Date().toISOString().slice(0, 10);
     const urls = [
       `    <url><loc>${CONFIG.url}/</loc><lastmod>${today}</lastmod></url>`,
+      `    <url><loc>${CONFIG.url}/funeral-cost-estimator.html</loc><lastmod>${today}</lastmod></url>`,
       ...ordered.map(
         (a) =>
           `    <url><loc>${CONFIG.url}/${a.slug}.html</loc><lastmod>${escAttr(a.meta.date || today)}</lastmod></url>`
