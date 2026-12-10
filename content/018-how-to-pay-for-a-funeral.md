@@ -138,7 +138,8 @@ signing anything.
 If you are planning ahead rather than arranging now, pre-planning fixes
 prices and decisions in advance. Our [pre-planning checklist](004-funeral-preplanning-checklist.md)
 walks through the order, and funding options inside it, including
-insurance and prepaid plans.
+insurance and prepaid plans. For how those products differ and what
+the small print says, see [funeral insurance vs prepaid plans](025-funeral-insurance-vs-prepaid-plans.md).
 
 Crowdfunding is also common now. A GoFundMe-style page for funeral
 costs is a legitimate way families cover gaps, and many funeral homes
