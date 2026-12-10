@@ -297,7 +297,7 @@ const TOPICS = [
     label: "Words and visits",
     short: "",
     nav: false,
-    slugs: ["what-to-say-at-a-funeral"],
+    slugs: ["what-to-say-at-a-funeral", "how-to-write-a-eulogy"],
   },
 ];
 
@@ -877,6 +877,14 @@ function build() {
   fs.writeFileSync(path.join(SITE_DIR, "index.html"), homePage(ordered));
   fs.writeFileSync(path.join(SITE_DIR, "404.html"), notFoundPage());
   fs.copyFileSync(path.join(__dirname, "style.css"), path.join(SITE_DIR, "style.css"));
+
+  // IndexNow key file(s): public by design, named <key>.txt at the site
+  // root so search engines can verify ownership of this host+path.
+  for (const f of fs.readdirSync(__dirname)) {
+    if (/^[0-9a-f]{32}\.txt$/.test(f)) {
+      fs.copyFileSync(path.join(__dirname, f), path.join(SITE_DIR, f));
+    }
+  }
 
   // Optional Search Console HTML-file verification (googleXXXX.html style).
   const vf = CONFIG.googleVerificationFile;

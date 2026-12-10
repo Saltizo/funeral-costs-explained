@@ -25,6 +25,11 @@ node software/site/build.js
 manifest=$(mktemp)
 ( cd site && find . -type f | sort | xargs sha256sum ) > "$manifest"
 
+# Remember the page list for the IndexNow ping at the end (site/ gets
+# removed by the orphan-branch flow below).
+html_list=$(mktemp)
+( cd site && find . -name '*.html' | sed 's|^\./||' | sort ) > "$html_list"
+
 git branch -D gh-pages-deploy 2>/dev/null || true
 git checkout -q --orphan gh-pages-deploy
 git rm -rf . --quiet
@@ -87,3 +92,41 @@ if [ "$fail" = "0" ]; then
 else
   echo "WARN: one or more pages did not return 200 (may be propagation delay)." >&2
 fi
+
+# IndexNow ping (soft): tells participating search engines (Bing and
+# others) that this site's URLs changed, so they recrawl without
+# waiting for their own schedule. Key file lives at software/site/
+# <key>.txt and build.js copies it to the site root; the engine must
+# be able to fetch it, hence the keyLocation hint. Non-fatal on
+# failure: a missing or unverifiable key just means engines ignore
+# the ping.
+shopt -s nullglob
+keys=(software/site/[0-9a-f]*.txt)
+shopt -u nullglob
+if [ ${#keys[@]} -gt 0 ] && [ "$ok" = "1" ]; then
+  key=$(basename "${keys[0]}" .txt)
+  payload=$(URL="$URL" KEY="$key" URLS_FILE="$html_list" node -e '
+    const fs = require("fs");
+    const url = process.env.URL.replace(/\/+$/, "");
+    const key = process.env.KEY;
+    const host = new URL(url).host;
+    const files = fs.readFileSync(process.env.URLS_FILE, "utf8")
+      .trim().split("\n").filter(Boolean);
+    const body = {
+      host,
+      key,
+      keyLocation: url + "/" + key + ".txt",
+      urlList: files.map((f) => url + "/" + f),
+    };
+    process.stdout.write(JSON.stringify(body));
+  ')
+  code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 \
+    -X POST "https://api.indexnow.org/IndexNow" \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -d "$payload" || echo 000)
+  case "$code" in
+    2*) echo "IndexNow: ping accepted (${code}); pages queued for re-crawl." ;;
+    *) echo "WARN: IndexNow ping returned ${code}; engines may not fetch the key at ${URL}/${key}.txt (non-fatal)." >&2 ;;
+  esac
+fi
+rm -f "$html_list"

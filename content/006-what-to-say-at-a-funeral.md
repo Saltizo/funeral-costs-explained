@@ -40,6 +40,10 @@ them the person is still present in how others remember them.
 "I will never forget how your dad laughed" lands better than any polished
 sentence. (Fluehr & Sons, Mar 2026)
 
+If you have been asked to share a fuller memory at the service itself,
+that is a eulogy. [How to write a eulogy](027-how-to-write-a-eulogy.md)
+covers length, structure, and delivery.
+
 ## What not to say
 
 Funeral home staff and grief guides consistently point to the same
