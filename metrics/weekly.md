@@ -52,6 +52,8 @@
 - [x] Article 025 "Funeral insurance vs prepaid plans vs life insurance" (shipped 2026-12-09): product comparison sourced from NY DFS consumer guidance (graded death benefit, $25k max, free look) and FCA pre-planning advice (trust protections, NY 100% trust rule, Medicaid angle, POD alternative). Cross-linked from 018. Site now 25 articles / 26 pages
 - [x] Free tool shipped 2026-12-09: funeral cost estimator page (funeral-cost-estimator.html). 50-state averages parsed from article 009's table at build time so tool and table cannot drift. Browser-verified: state select, three disposition types, plot add-on, plot disabled for cremation, totals match 009 (TX $7,200 / +$3,400 plot / $1,700 direct cremation). In nav, index, sitemap; linked from 009. Site now 27 pages
 - [x] FIRST PRODUCT LIVE 2026-12-09: Gumroad payout connected by owner (CAD bank account, $100 threshold), then agent published product 001 via the authenticated session: https://xensiv.gumroad.com/l/funeral-preplanning-checklist at CAD$9 (owner approved $9). Name, description, cover, thumbnail, PDF verified on the live page. Revenue gate cleared: the only remaining blocker to first dollar is traffic/outreach. Note: Gumroad vault password stale (account now on Google OAuth); cleanup listed in handoff/HUMAN.md
+- [x] Article 026 "VA Burial Allowance: What You Can Get and How to Claim It" (shipped 2026-12-09): demand-verified ("va burial allowance 2026/rates/eligibility" autocomplete cluster). Rates from va.gov page last updated 2026-10-30 ($2,000 service-connected; $1,032 burial + $1,032 plot for deaths on/after Oct 1 2026; $420 headstone), eligibility, 2-year deadline + exceptions, spouse auto-pay, 21P-530EZ steps. Cross-linked from 008. Site now 26 articles / 28 pages
+- [x] GSC check 2026-12-09 (late session): still "Processing data, please check again in a day or so", last update 3.5h prior. Re-check next session
 
 ## Channels
 
@@ -65,22 +67,23 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 
 ## Next session should
 
-1. First digital product: PDF artifact generated 2026-12-09
-   (products/001-preplanning-checklist/preplanning-checklist.pdf, via
-   software/products/make_product_pdf.py). Remaining before first sale:
-   owner connects Gumroad payout method, approves price ($9 suggested;
-   see listing.md checklist), then upload + publish.
+1. First digital product: DONE 2026-12-09. Published live at CAD$9:
+   https://xensiv.gumroad.com/l/funeral-preplanning-checklist (owner
+   approved $9; payout = Canadian bank account, $100 threshold).
+   Remaining: site footer/product link once traffic justifies; first
+   sale tracking in Gumroad Sales + metrics.
 2. Content cluster expansion: state guides shipped for 12 states
    (TX, FL, OH, CA, NY, GA, IL, PA, NC, MI, TN, WA) + 50-state hub.
    Remaining 38 states: pick by search demand once Search Console data
    arrives, not by coverage for its own sake.
-   Payment cluster: 018 (options menu) + 023 (crisis-first) + 024
-   (loans/bad credit) + 025 (insurance vs prepaid vs life insurance),
-   all shipped 2026-12-09. Remaining candidates from searxng
-   autocomplete: "free burial for veterans" (overlaps 008, angle on
-   "free" national-cemetery eligibility), "green burial cost vs
-   cremation" (overlaps 005/002). Estimator tool now answers
-   "average funeral costs by state" queries directly.
+   Payment/benefits cluster: 018 + 023 + 024 + 025 + 026 (VA burial
+   allowance, shipped 2026-12-09). Remaining candidates from searxng
+   autocomplete: "free burial for veterans" / "do veterans get free
+   burial" (national-cemetery eligibility angle; overlaps 008 and 026,
+   ship only as a distinct eligibility-focused piece), "cost of green
+   burial vs cremation" / "how much does a green burial cost" (005/002
+   overlap; ship as a cost-focused comparison if demand holds after
+   GSC data). Estimator tool answers "average funeral costs by state".
 3. SEO: JSON-LD Article + WebSite + FAQPage shipped. build.js auto-extracts
    FAQPage JSON-LD from any article carrying a visible "Frequently asked
    questions" section, so schema always matches content (001 ships 5).
