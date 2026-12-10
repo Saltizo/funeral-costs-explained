@@ -108,6 +108,10 @@ for private cemeteries are generally not covered. For what a full funeral
 typically costs, see [what a funeral costs](001-how-much-does-a-funeral-cost.md)
 and [cremation vs. burial](002-cremation-vs-burial-cost.md).
 
+For current amounts, the full eligibility list, deadlines, and the
+step-by-step filing instructions, see
+[VA burial allowance: what you can get and how to claim it](026-va-burial-allowance.md).
+
 ---
 
 *This is general information, not legal, medical, or financial advice.
