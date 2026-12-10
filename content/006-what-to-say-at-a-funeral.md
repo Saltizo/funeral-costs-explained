@@ -74,6 +74,9 @@ When in doubt, keep it simple and heartfelt. (Disciple Press, Nov 2026)
 5. **Leave when you can.** You do not owe anyone hours of your time, and
    the family will be exhausted too.
 
+Before you go, check [what to wear to a funeral](028-what-to-wear-to-a-funeral.md)
+for the dress code, including what to avoid.
+
 ## Follow up: this is what people forget
 
 The flowers stop. The calls slow down. Grief in week six is just as heavy

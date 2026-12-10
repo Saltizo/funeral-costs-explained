@@ -297,7 +297,8 @@ const TOPICS = [
     label: "Words and visits",
     short: "",
     nav: false,
-    slugs: ["what-to-say-at-a-funeral", "how-to-write-a-eulogy"],
+    slugs: ["what-to-say-at-a-funeral", "how-to-write-a-eulogy",
+            "what-to-wear-to-a-funeral"],
   },
 ];
 
