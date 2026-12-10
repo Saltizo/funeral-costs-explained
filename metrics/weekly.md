@@ -49,6 +49,8 @@
 - [x] Product cover artifact: cover.png (1280x768, site palette) via software/products/make_cover.py. Product bundle (PDF + cover + listing copy) is now upload-ready; only owner payout + price gate remain
 - [x] Article 023 "What to Do If You Cannot Afford a Funeral" (shipped 2026-12-09): decision-first crisis guide built from searxng autocomplete demand ("no money to pay for funeral costs" cluster). Statute-level citations verified for CA (W&I 17009, H&S 7104), TX (HS ch. 694), IL (55 ILCS 5/5-27), NYC HRA; cross-linked from 018. Site now 23 articles / 24 pages
 - [x] Article 024 "Can You Get a Funeral Loan with Bad Credit?" (shipped 2026-12-09): demand-verified ("funeral loans bad credit" autocomplete). Cost-ranked options with CFPB 2014 rollover stat; cross-linked from 018 and 023. Site now 24 articles / 25 pages
+- [x] Article 025 "Funeral insurance vs prepaid plans vs life insurance" (shipped 2026-12-09): product comparison sourced from NY DFS consumer guidance (graded death benefit, $25k max, free look) and FCA pre-planning advice (trust protections, NY 100% trust rule, Medicaid angle, POD alternative). Cross-linked from 018. Site now 25 articles / 26 pages
+- [x] Free tool shipped 2026-12-09: funeral cost estimator page (funeral-cost-estimator.html). 50-state averages parsed from article 009's table at build time so tool and table cannot drift. Browser-verified: state select, three disposition types, plot add-on, plot disabled for cremation, totals match 009 (TX $7,200 / +$3,400 plot / $1,700 direct cremation). In nav, index, sitemap; linked from 009. Site now 27 pages
 
 ## Channels
 
@@ -71,11 +73,13 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
    (TX, FL, OH, CA, NY, GA, IL, PA, NC, MI, TN, WA) + 50-state hub.
    Remaining 38 states: pick by search demand once Search Console data
    arrives, not by coverage for its own sake.
-   Payment cluster: 018 (options menu) + 023 (crisis-first guide,
-   shipped 2026-12-09). Candidate follow-ups from searxng autocomplete:
-   "funeral loans bad credit", "free burial for veterans", "green
-   burial cost vs cremation". 002 internal-link gap closed 2026-12-09
-   (related-guides section).
+   Payment cluster: 018 (options menu) + 023 (crisis-first) + 024
+   (loans/bad credit) + 025 (insurance vs prepaid vs life insurance),
+   all shipped 2026-12-09. Remaining candidates from searxng
+   autocomplete: "free burial for veterans" (overlaps 008, angle on
+   "free" national-cemetery eligibility), "green burial cost vs
+   cremation" (overlaps 005/002). Estimator tool now answers
+   "average funeral costs by state" queries directly.
 3. SEO: JSON-LD Article + WebSite + FAQPage shipped. build.js auto-extracts
    FAQPage JSON-LD from any article carrying a visible "Frequently asked
    questions" section, so schema always matches content (001 ships 5).
