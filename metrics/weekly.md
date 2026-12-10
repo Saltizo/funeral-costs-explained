@@ -41,6 +41,7 @@
 - [x] deploy.sh hardening: post-deploy check now hash-verifies every built file (index, all articles, feed, sitemap, 404, css), not just index.html. Closes the gap where Pages propagated the index but article pages lagged stale
 - [x] Account setup (agent-driven, xensiv@gmail.com, via authenticated Camoufox session): **MailerLite** ESP created (onboarding blocked on owner physical address for CAN-SPAM); **Gumroad** storefront created + email confirmed (payout method still owner-gated); **GoatCounter** analytics created + email verified, tracking script wired into build.js and live on all pages. Unique passwords stored in gitignored .secrets/accounts.txt. Full status in handoff/HUMAN.md
 - [x] SECURITY INCIDENT handled (2026-12-09): a deploy-script bug committed .secrets/accounts.txt to the public gh-pages branch (commit 034776f). Root cause fixed in deploy.sh (restores .gitignore on the orphan branch + refuses to publish any staged .secrets path). All three leaked passwords rotated to new unique values (confirmed changed on each service). Clean gh-pages redeployed (c93bfdc); old commit orphaned from the branch. Owner still needs a GitHub Support ticket to purge the orphaned commit from GitHub's network (defense-in-depth; passwords already dead). Details in handoff/HUMAN.md
+- [x] First product artifact: reusable markdown-to-PDF generator (software/products/make_product_pdf.py, reportlab + DejaVuSerif, site palette) + 4-page printable Funeral Pre-Planning Checklist PDF. Visually QA'd page by page (fixed continuation-line parsing bug and orphaned headings). Gumroad upload still owner-gated on payout + price
 
 ## Channels
 
@@ -54,10 +55,11 @@ Nothing live yet. Re-check weekly per AGENTS.md §7.
 
 ## Next session should
 
-1. First digital product: convert products/001 checklist.md → PDF and
-   publish on Gumroad (account created 2026-12-09). Blocked only on the
-   owner connecting a payout method; price approval ($9 suggested; see
-   listing.md checklist) still needed.
+1. First digital product: PDF artifact generated 2026-12-09
+   (products/001-preplanning-checklist/preplanning-checklist.pdf, via
+   software/products/make_product_pdf.py). Remaining before first sale:
+   owner connects Gumroad payout method, approves price ($9 suggested;
+   see listing.md checklist), then upload + publish.
 2. Content cluster expansion: state guides shipped for 12 states
    (TX, FL, OH, CA, NY, GA, IL, PA, NC, MI, TN, WA) + 50-state hub.
    Remaining 38 states: pick by search demand once Search Console data

@@ -72,12 +72,16 @@ death planning, grief, veteran benefits
 
 Calm, plain typography matching the site aesthetic (warm neutral
 background, muted green accent, serif body). No morbid imagery.
+Generated 2026-12-09 with `software/products/make_product_pdf.py`
+(reusable markdown-to-PDF generator, reportlab + DejaVuSerif).
 
 ## Before publishing
 
-- [ ] Owner creates Gumroad account (§4)
+- [x] Gumroad account exists (created 2026-12-09, email confirmed);
+      payout method still owner-gated (§4 KYC)
 - [ ] Owner approves price
-- [ ] Convert checklist.md → PDF (print stylesheet; fillable fields if
-      time allows, flat version guaranteed)
+- [x] Convert checklist.md → PDF: done 2026-12-09, artifact at
+      `preplanning-checklist.pdf` in this directory (flat print version;
+      true AcroForm fillable fields are a possible later upgrade)
 - [ ] Upload cover + PDF, paste listing, set price
 - [ ] Add product link to site footer once live
