@@ -94,7 +94,8 @@ cremation.
 - **Payment plans:** some funeral homes allow installments. Compare the
   total cost of a plan against a personal loan before choosing. Our
   [payment options guide](018-how-to-pay-for-a-funeral.md) covers the
-  trade-offs.
+  trade-offs, and the [funeral loan guide](024-funeral-loan-bad-credit.md)
+  covers borrowing with bad credit.
 - **Crowdfunding:** legal and sometimes effective, but slow and heavy
   on platform fees. Do not let it delay a needed disposition.
 

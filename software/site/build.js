@@ -281,7 +281,7 @@ const TOPICS = [
     label: "Benefits and paying",
     short: "Paying",
     slugs: ["veteran-funeral-benefits", "how-to-pay-for-a-funeral",
-            "cannot-afford-a-funeral"],
+            "cannot-afford-a-funeral", "funeral-loan-bad-credit"],
   },
   {
     id: "rights",

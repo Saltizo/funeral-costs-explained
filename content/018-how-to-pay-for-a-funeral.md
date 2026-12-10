@@ -105,7 +105,9 @@ county social services for what exists near you.
 Funeral homes have more flexibility than families expect:
 
 - **Payment plans.** Most homes will spread payments over time. Ask for
-  the terms in writing.
+  the terms in writing. If borrowing is the only way, our
+  [funeral loan and bad credit guide](024-funeral-loan-bad-credit.md)
+  ranks the options by total cost.
 - **Buy items separately.** You are never obliged to buy a package.
   Under the FTC Funeral Rule you have the right to itemized prices,
   including over the phone (16 CFR Part 453). Our
