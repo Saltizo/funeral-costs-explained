@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obituary and Eulogy Writer, Free and Private</title>
+<meta name="description" content="A free drafting tool for families writing an obituary or a eulogy. Everything happens in your browser. Nothing is uploaded, stored, or sent anywhere.">
+<link rel="canonical" href="https://saltizo.github.io/funeral-costs-explained/studio/">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Obituary and Eulogy Writer",
+  "url": "https://saltizo.github.io/funeral-costs-explained/studio/",
+  "applicationCategory": "ReferenceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Works offline once loaded.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CAD" },
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this writing tool free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The obituary writer and the eulogy outline builder are free, with no account and no signup. A paid Pro pack adds extra opening and closing lines, newspaper length presets, and a eulogy story bank." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does anything I type leave my browser?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. The tool runs entirely in your browser. Nothing you type is uploaded, stored on a server, or sent to anyone. Printing and downloading happen on your device." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I print the draft or save it as a PDF?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Use the Print button and choose Save as PDF in the print dialog, or download the draft as a plain text file and keep it anywhere." }
+    }
+  ]
+}
+</script>
+</head>
+<body class="studio-page">
+<header class="studio-top">
+  <div class="wrap studio-top-inner">
+    <a class="studio-back" href="../index.html">Funeral Costs Explained</a>
+    <h1>Obituary and Eulogy Writer</h1>
+    <p class="studio-sub">A quiet drafting tool for families. Fill in what you know,
+    read the draft, edit it in your own words. Everything happens in this
+    browser tab.</p>
+  </div>
+</header>
+
+<main class="wrap studio-main">
+  <p class="studio-privacy"><strong>Private by design.</strong> Nothing you type is
+  uploaded, stored, or sent anywhere. There is no account and no analytics
+  on this page.</p>
+
+  <div class="studio-tabs" role="tablist">
+    <button type="button" role="tab" id="tab-obit" aria-selected="true" data-mode="obit">Obituary</button>
+    <button type="button" role="tab" id="tab-eul" aria-selected="false" data-mode="eul">Eulogy outline</button>
+  </div>
+
+  <div class="studio-grid">
+    <section class="studio-form" id="form-obit" aria-labelledby="tab-obit">
+      <h2>Details</h2>
+      <p class="studio-hint">Fields marked with a dot are optional. The draft
+      updates as you type.</p>
+
+      <label for="f-pron">Pronouns used in the draft</label>
+      <select id="f-pron">
+        <option value="they">they / them / their</option>
+        <option value="she">she / her / her</option>
+        <option value="he">he / him / his</option>
+      </select>
+
+      <label for="f-name">Full name</label>
+      <input id="f-name" type="text" autocomplete="off" placeholder="For example: Maria Elena Cruz">
+
+      <div class="studio-row">
+        <div>
+          <label for="f-age">Age <span class="opt">optional</span></label>
+          <input id="f-age" type="text" inputmode="numeric" autocomplete="off" placeholder="82">
+        </div>
+        <div>
+          <label for="f-ddate">Date of death</label>
+          <input id="f-ddate" type="text" autocomplete="off" placeholder="November 30, 2026">
+        </div>
+      </div>
+      <div class="studio-row">
+        <div>
+          <label for="f-dplace">Place of death <span class="opt">optional</span></label>
+          <input id="f-dplace" type="text" autocomplete="off" placeholder="Victoria, BC">
+        </div>
+        <div>
+          <label for="f-bdate">Date of birth <span class="opt">optional</span></label>
+          <input id="f-bdate" type="text" autocomplete="off" placeholder="March 4, 1944">
+        </div>
+      </div>
+      <div class="studio-row">
+        <div>
+          <label for="f-bplace">Place of birth <span class="opt">optional</span></label>
+          <input id="f-bplace" type="text" autocomplete="off" placeholder="Portoviejo, Ecuador">
+        </div>
+        <div>
+          <label for="f-style">Draft style</label>
+          <select id="f-style">
+            <option value="classic">Classic</option>
+            <option value="brief">Short newspaper notice</option>
+            <option value="warm">Warm remembrance</option>
+            <option value="faith">With faith</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="f-family">Family line <span class="opt">optional</span></label>
+      <input id="f-family" type="text" autocomplete="off" placeholder="loving wife, mother, and grandmother">
+
+      <label for="f-work">Work and passions <span class="opt">optional</span></label>
+      <input id="f-work" type="text" autocomplete="off" placeholder="a retired teacher who loved the river and her garden">
+
+      <label for="f-int">Things she or he loved <span class="opt">optional</span></label>
+      <input id="f-int" type="text" autocomplete="off" placeholder="gardening, bridge, slow travel">
+
+      <label for="f-surv">Survivors line <span class="opt">optional</span></label>
+      <textarea id="f-surv" rows="2" placeholder="She is survived by her two sons, five grandchildren, and a very old dog."></textarea>
+
+      <label for="f-serv">Service details <span class="opt">optional</span></label>
+      <textarea id="f-serv" rows="2" placeholder="A celebration of life will be held at 11 am on December 12 at the Corner Park pavilion."></textarea>
+
+      <label for="f-close">Closing words <span class="opt">optional</span></label>
+      <textarea id="f-close" rows="2" placeholder="The family thanks everyone for their kindness and support."></textarea>
+    </section>
+
+    <section class="studio-form" id="form-eul" hidden aria-labelledby="tab-eul">
+      <h2>Details</h2>
+      <p class="studio-hint">The outline gives you the shape of a talk. You
+      write the words. Prompts are suggestions, not a script.</p>
+
+      <label for="e-rel">Relationship to the person</label>
+      <select id="e-rel">
+        <option value="mother">mother</option>
+        <option value="father">father</option>
+        <option value="sister">sister</option>
+        <option value="brother">brother</option>
+        <option value="grandmother">grandmother</option>
+        <option value="grandfather">grandfather</option>
+        <option value="spouse">spouse or partner</option>
+        <option value="friend">friend</option>
+        <option value="colleague">colleague</option>
+        <option value="other">other</option>
+      </select>
+
+      <div class="studio-row">
+        <div>
+          <label for="e-name">Full name</label>
+          <input id="e-name" type="text" autocomplete="off" placeholder="For example: Maria Elena Cruz">
+        </div>
+        <div>
+          <label for="e-tone">Tone</label>
+          <select id="e-tone">
+            <option value="warm">Warm</option>
+            <option value="light">Lighthearted</option>
+            <option value="formal">Formal</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="e-pron">Pronouns used in the outline</label>
+      <select id="e-pron">
+        <option value="they">they / them / their</option>
+        <option value="she">she / her / her</option>
+        <option value="he">he / him / his</option>
+      </select>
+
+      <label for="e-speaker">Your name <span class="opt">optional</span></label>
+      <input id="e-speaker" type="text" autocomplete="off" placeholder="The name you will use when you introduce yourself">
+
+      <label for="e-teach">What did they teach you? <span class="opt">optional</span></label>
+      <textarea id="e-teach" rows="2" placeholder="For example: patience, or that plans are optional and people are not."></textarea>
+
+      <label for="e-story">A story that shows who they were <span class="opt">optional</span></label>
+      <textarea id="e-story" rows="3" placeholder="One memory, even a small one. Where you were, what happened, what they said or did."></textarea>
+
+      <label for="e-phrase">A phrase they always said <span class="opt">optional</span></label>
+      <input id="e-phrase" type="text" autocomplete="off" placeholder="For example: Slow down, the bread needs it.">
+
+      <label for="e-miss">What you will miss most <span class="opt">optional</span></label>
+      <textarea id="e-miss" rows="2" placeholder="For example: her phone calls on Sunday morning."></textarea>
+    </section>
+
+    <section class="studio-preview" aria-live="polite">
+      <div class="studio-preview-head">
+        <h2 id="preview-title">Draft</h2>
+        <div class="studio-actions">
+          <button type="button" id="btn-copy" class="btn-quiet">Copy</button>
+          <button type="button" id="btn-dl" class="btn-quiet">Download .txt</button>
+          <button type="button" id="btn-print" class="btn-quiet">Print or PDF</button>
+        </div>
+      </div>
+      <article id="preview" class="studio-draft"></article>
+      <p id="preview-note" class="studio-note"></p>
+      <div id="pro-block" class="studio-pro" hidden>
+        <h3>Pro packs, unlocked</h3>
+        <div id="pro-lines"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="studio-pro-card" id="pro-card">
+    <div>
+      <p class="kicker">Pro pack</p>
+      <h2>Extra lines, lengths, and a story bank</h2>
+      <p>One purchase, one key. The key works on any device you type it on
+      and is stored only in this browser.</p>
+      <ul>
+        <li>Twelve extra opening and closing lines for obituaries</li>
+        <li>Newspaper length presets: 60, 100, and 150 words</li>
+        <li>A eulogy story bank of thirty prompts</li>
+      </ul>
+      <p class="studio-price" id="pro-price">CAD$19, one-time</p>
+      <p id="pro-link-row"><a class="btn-primary" id="pro-buy" href="#" rel="noopener" hidden>Get a Pro key</a></p>
+    </div>
+    <div class="studio-unlock">
+      <label for="pro-key">Already have a key?</label>
+      <input id="pro-key" type="text" autocomplete="off" placeholder="Paste your key">
+      <button type="button" id="pro-unlock-btn" class="btn-quiet">Unlock</button>
+      <p class="studio-note" id="pro-status">The listing is live at Gumroad:
+      buy a key, paste it here, and the extra lines and story bank appear
+      under your draft.</p>
+    </div>
+  </section>
+
+  <section class="studio-faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Is this writing tool free?</h3>
+    <p>Yes. The obituary writer and the eulogy outline builder are free, with
+    no account and no signup. A paid Pro pack adds extra opening and closing
+    lines, newspaper length presets, and a eulogy story bank.</p>
+    <h3>Does anything I type leave my browser?</h3>
+    <p>No. The tool runs entirely in your browser. Nothing you type is
+    uploaded, stored on a server, or sent to anyone. Printing and downloading
+    happen on your device.</p>
+    <h3>Can I print the draft or save it as a PDF?</h3>
+    <p>Yes. Use the Print button and choose Save as PDF in the print dialog,
+    or download the draft as a plain text file and keep it anywhere.</p>
+  </section>
+
+  <p class="studio-foot"><a href="../index.html">Back to Funeral Costs Explained</a>.
+  This tool offers general drafting help, not legal, medical, or financial
+  advice. Consult a licensed professional for your situation.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

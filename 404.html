@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Funeral Costs Explained</title>
+    <meta name="description" content="Page not found.">
+    <meta name="robots" content="noindex">
+    <meta name="google-site-verification" content="U3EAEXL6gllJ-QEfCPficEHo5EqN7RaTuVtkIGC5eww">
+    <meta property="og:site_name" content="Funeral Costs Explained">
+    <meta property="og:title" content="Page not found | Funeral Costs Explained">
+    <meta property="og:description" content="Page not found.">
+    <meta property="og:type" content="website">
+    <link rel="alternate" type="application/rss+xml" title="Funeral Costs Explained" href="feed.xml">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b6e5a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23faf8f5' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+    <meta name="theme-color" content="#faf8f5">
+    <link rel="stylesheet" href="style.css">
+    <script data-goatcounter="https://funeralcosts.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="topbar">
+      <div class="inner">
+        <span>Independent guides. We are not a funeral provider and never arrange funerals.</span>
+        <span><a href="index.html#research">How we research</a></span>
+      </div>
+    </div>
+    <header class="site-header">
+      <div class="inner">
+        <a class="site-name" href="index.html">Funeral Costs Explained</a>
+        <nav class="main-nav" aria-label="Main"><a href="index.html#costs">Costs</a><a href="index.html#states">By state</a><a href="index.html#planning">Planning</a><a href="index.html#paying">Paying</a></nav>
+        <div class="header-actions">
+          <button type="button" class="search-toggle" id="search-toggle" aria-haspopup="dialog">Search</button>
+          <a class="nav-cta" href="funeral-cost-estimator.html">Estimator</a>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="wrap">
+          <p class="kicker">Nothing to see here</p>
+          <h1>Page not found</h1>
+          <p class="tagline">That page does not exist or has moved. The guide you
+          want is probably one of these.</p>
+          <div class="notfound-links">
+            <a href="index.html">All guides</a>
+            <a href="funeral-cost-estimator.html">Cost estimator</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="inner footer-grid">
+        <div class="footer-col footer-about">
+          <p class="footer-name">Funeral Costs Explained</p>
+          <p>Independent, plain-language guides to funeral prices, planning,
+          and your rights. We are not a funeral provider and do not arrange
+          funerals, cremations, or burials.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Guides</p>
+          <ul>
+            <li><a href="index.html">All guides</a></li>
+            <li><a href="index.html#costs">Costs and choices</a></li>
+            <li><a href="index.html#states">Funeral costs by state</a></li>
+            <li><a href="index.html#planning">Planning ahead</a></li>
+            <li><a href="index.html#paying">Benefits and paying</a></li>
+            <li><a href="index.html#rights">Your rights</a></li>
+            <li><a href="index.html#support">Words and visits</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Tools</p>
+          <ul>
+            <li><a href="funeral-cost-estimator.html">Cost estimator</a></li>
+            <li><a href="funeral-cost-by-state.html">50-state comparison</a></li>
+            <li><a href="https://xensiv.gumroad.com/l/funeral-preplanning-checklist" rel="noopener">Pre-planning checklist (CAD$9)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">About</p>
+          <ul>
+            <li><a href="index.html#research">How we research</a></li>
+            <li><a href="feed.xml">RSS feed</a></li>
+            <li><a href="sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="inner footer-legal">
+        <p>Nothing here is legal, medical, or financial advice. Consult a
+        licensed professional for your situation.</p>
+        <p>&copy; 2026 Funeral Costs Explained</p>
+      </div>
+    </footer>
+      <div class="search-overlay" id="search-overlay" hidden>
+        <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search the guides">
+          <form class="search-form" id="search-form" role="search">
+            <input type="search" id="search-input" placeholder="Search guides, for example cremation cost" autocomplete="off" aria-label="Search guides">
+            <button type="button" class="search-close" id="search-close">Close</button>
+          </form>
+          <div class="search-results" id="search-results" aria-live="polite"></div>
+          <p class="search-hint">Press Esc to close.</p>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var overlay = document.getElementById("search-overlay");
+          if (!overlay) return;
+          var input = document.getElementById("search-input");
+          var results = document.getElementById("search-results");
+          var index = null;
+          function esc(s) {
+            var d = document.createElement("span");
+            d.textContent = s == null ? "" : s;
+            return d.innerHTML;
+          }
+          function loadIndex() {
+            if (index) return Promise.resolve(index);
+            return fetch("search-index.json")
+              .then(function (r) { return r.json(); })
+              .then(function (d) { index = d || []; return index; })
+              .catch(function () { index = []; return index; });
+          }
+          function render(q) {
+            if (!index) {
+              results.innerHTML = '<p class="search-empty">Loading guides...</p>';
+              loadIndex().then(function () { render(q); });
+              return;
+            }
+            q = q.trim().toLowerCase();
+            if (!q) {
+              results.innerHTML = '<p class="search-empty">Type to search. Try "cremation cost", "preplanning", or "what to wear".</p>';
+              return;
+            }
+            var words = q.split(/\s+/);
+            var scored = [];
+            index.forEach(function (it) {
+              var title = (it.title || "").toLowerCase();
+              var desc = (it.description || "").toLowerCase();
+              var kw = (it.keywords || []).join(" ").toLowerCase();
+              var topic = (it.topic || "").toLowerCase();
+              var score = 0;
+              words.forEach(function (w) {
+                if (title.indexOf(w) !== -1) score += 5;
+                if (kw.indexOf(w) !== -1) score += 3;
+                if (topic.indexOf(w) !== -1) score += 2;
+                if (desc.indexOf(w) !== -1) score += 1;
+              });
+              if (score > 0) scored.push({ it: it, score: score });
+            });
+            scored.sort(function (a, b) { return b.score - a.score; });
+            if (!scored.length) {
+              results.innerHTML = '<p class="search-empty">No guides match "' + esc(q) + '". Try a shorter phrase.</p>';
+              return;
+            }
+            results.innerHTML = scored.slice(0, 8).map(function (x) {
+              return '<a class="search-result" href="' + esc(x.it.slug) + '.html">' +
+                '<span class="search-result-topic">' + esc(x.it.topic) + '</span>' +
+                '<span class="search-result-title">' + esc(x.it.title) + '</span>' +
+                (x.it.description ? '<span class="search-result-desc">' + esc(x.it.description) + '</span>' : "") +
+                '</a>';
+            }).join("");
+          }
+          function open(q) {
+            overlay.hidden = false;
+            document.body.style.overflow = "hidden";
+            if (q != null) input.value = q;
+            input.focus();
+            render(input.value);
+          }
+          function close() {
+            overlay.hidden = true;
+            document.body.style.overflow = "";
+            var t = document.getElementById("search-toggle");
+            if (t) t.focus();
+          }
+          document.getElementById("search-toggle").addEventListener("click", function () { open(""); });
+          document.getElementById("search-close").addEventListener("click", close);
+          overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !overlay.hidden) close();
+          });
+          input.addEventListener("input", function () { render(input.value); });
+        })();
+      </script>
+  </body>
+</html>
